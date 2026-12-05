@@ -2,11 +2,16 @@
 # repository. The forge build files build it under a local tag and never publish it.
 # ENTRYPOINT ["fia"] is inherited.
 FROM docker.io/josemanuelnavarro/factor-ia:qa
+# The tenant's Node replaces the base image's; the base's global packages (claude, opencode) stay.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack
+COPY --from=node:24.22.3-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:24.22.3-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python
 RUN uv python install 3.11 && ln -sf "$(uv python find --python-preference only-managed 3.11)" /usr/local/bin/python3 && ln -sf /usr/local/bin/python3 /usr/local/bin/python
 # The agents run as node, not root (doc/INSTALLATION.md): each toolchain is checked as node, and corepack keeps its package managers in node's HOME.
 USER node
+RUN node --version && npm --version
 RUN python3 --version
 RUN uv --version
 USER root
