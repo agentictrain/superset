@@ -89,3 +89,7 @@ CLAUDE.md
 CURSOR.md
 GEMINI.md
 GPT.md
+
+# toolchain version records; content must be the bare command output, so no license header
+npm-version.txt
+node-version.txt
