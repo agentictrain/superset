@@ -126,6 +126,9 @@ docker/requirements-local.txt
 cache/
 docker/*local*
 docker/superset-websocket/config.json
+docker-compose.override.yml
+docker-compose-light.override.yml
+.env.light
 
 .temp_cache
 
