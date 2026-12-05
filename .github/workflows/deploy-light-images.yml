@@ -143,7 +143,9 @@ jobs:
             echo "|---|---|"
           } >> "$GITHUB_STEP_SUMMARY"
           for target in backend node; do
-            docker buildx imagetools create --tag "$REPO:$target-latest" "$REPO:$target-$sha12"
+            # Without --prefer-index=false, a single-platform source is wrapped
+            # in a new index, and *-latest gets a different digest than the SHA tag.
+            docker buildx imagetools create --prefer-index=false --tag "$REPO:$target-latest" "$REPO:$target-$sha12"
             for tag in "$target-$sha12" "$target-latest"; do
               digest=$(docker buildx imagetools inspect "$REPO:$tag" | awk '/^Digest:/ { print $2; exit }')
               echo "| \`$tag\` | \`$digest\` |" >> "$GITHUB_STEP_SUMMARY"
