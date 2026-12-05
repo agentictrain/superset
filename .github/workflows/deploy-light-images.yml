@@ -1,0 +1,151 @@
+# Build the light stack's two dev images (docker-compose-light.yml) on every
+# push to deploy and publish them to Docker Hub, the same contract as
+# dev-push-light.sh: <repo>:{backend,node}-<sha12> plus *-latest.
+name: Deploy light images
+
+on:
+  push:
+    branches:
+      - "deploy"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild and push even if both SHA tags already exist"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-light-images
+  cancel-in-progress: false
+
+env:
+  REPO: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/superset-dev
+
+jobs:
+  plan:
+    if: github.repository == 'agentictrain/superset'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Check whether both SHA tags already exist
+        id: check
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          skip=true
+          for target in backend node; do
+            docker buildx imagetools inspect "$REPO:$target-${GITHUB_SHA::12}" >/dev/null 2>&1 || skip=false
+          done
+          [ "$FORCE" != true ] || skip=false
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: github.repository == 'agentictrain/superset' && needs.plan.outputs.skip != 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [backend, node]
+        include:
+          - target: backend
+            stage: dev
+          - target: node
+            stage: superset-node
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Name the image
+        run: echo "IMAGE=$REPO:${{ matrix.target }}-${GITHUB_SHA::12}" >> "$GITHUB_ENV"
+
+      - name: Build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: ${{ matrix.stage }}
+          platforms: linux/amd64
+          load: true
+          push: false
+          tags: ${{ env.IMAGE }}
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=https://github.com/apache/superset
+          build-args: |
+            DEV_MODE=true
+            INCLUDE_CHROMIUM=false
+            BUILD_TRANSLATIONS=false
+          cache-from: type=gha,scope=${{ matrix.target }}
+          cache-to: type=gha,scope=${{ matrix.target }},mode=max
+
+      # Structural check only, without a needles file. The runner has none of
+      # the dev host's secrets, its Tailscale IP or its home path, the build
+      # context is a clean checkout of the commit, and the Docker Hub token
+      # reaches only the login steps, so there are no values to scan for.
+      - name: Leak check
+        run: deploy/local/leak-check.sh "$IMAGE"
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push the SHA tag
+        run: docker push "$IMAGE"
+
+  # *-latest moves only here, after both SHA tags are pushed, so it never
+  # points at a mixed pair. A rerun after a partial failure finishes the job.
+  publish:
+    needs: [plan, build]
+    if: ${{ !cancelled() && github.repository == 'agentictrain/superset' && needs.plan.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - name: Check that this commit is still the tip of deploy
+        id: tip
+        run: |
+          tip=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" refs/heads/deploy | cut -f1)
+          if [ "$tip" = "$GITHUB_SHA" ]; then
+            echo "move=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "move=false" >> "$GITHUB_OUTPUT"
+            echo "\`*-latest\` not moved: deploy is at \`$tip\`, this run built \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Log in to Docker Hub
+        if: steps.tip.outputs.move == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Move backend-latest and node-latest
+        if: steps.tip.outputs.move == 'true'
+        run: |
+          sha12=${GITHUB_SHA::12}
+          {
+            echo "| Tag | Digest |"
+            echo "|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for target in backend node; do
+            docker buildx imagetools create --tag "$REPO:$target-latest" "$REPO:$target-$sha12"
+            for tag in "$target-$sha12" "$target-latest"; do
+              digest=$(docker buildx imagetools inspect "$REPO:$tag" | awk '/^Digest:/ { print $2; exit }')
+              echo "| \`$tag\` | \`$digest\` |" >> "$GITHUB_STEP_SUMMARY"
+            done
+          done
