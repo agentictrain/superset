@@ -28,6 +28,7 @@ import {
   FormModal,
   Select,
   Input,
+  InputNumber,
   FormItem,
   FormInstance,
 } from '@superset-ui/core/components';
@@ -214,6 +215,17 @@ function UserListModal({
                 }
               />
             </FormItem>
+            {isEditMode && (
+              <FormItem
+                name="login_count"
+                label={t('Login count')}
+                rules={[
+                  { required: true, message: t('Login count is required') },
+                ]}
+              >
+                <InputNumber name="login_count" min={0} precision={0} />
+              </FormItem>
+            )}
             <FormItem
               name="password"
               label={isEditMode ? t('New password') : t('Password')}
@@ -299,11 +311,6 @@ function UserListModal({
                             key: 'last_login',
                             label: t('Last login'),
                             children: formatAuditDate(user.last_login),
-                          },
-                          {
-                            key: 'login_count',
-                            label: t('Login count'),
-                            children: user.login_count ?? 0,
                           },
                           {
                             key: 'fail_login_count',
