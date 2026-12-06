@@ -22,6 +22,12 @@
         "source": "github",
         "repo": "agentictrain/fia-plugin"
       }
+    },
+    "pstack-claude": {
+      "source": {
+        "source": "github",
+        "repo": "michael-denyer/pstack-claude"
+      }
     }
   },
   "hooks": {
