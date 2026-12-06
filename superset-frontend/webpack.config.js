@@ -685,6 +685,11 @@ if (isDevMode) {
         '127.0.0.1',
         '::1',
         '.local',
+        // Comma-separated extra hostnames, e.g. a custom DNS name for the dev box.
+        ...(process.env.WEBPACK_DEVSERVER_ALLOWED_HOSTS || '')
+          .split(',')
+          .map(h => h.trim())
+          .filter(Boolean),
       ]),
     ],
     proxy: [() => proxyConfig],
