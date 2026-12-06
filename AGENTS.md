@@ -97,9 +97,9 @@ Findings that cannot identify both should be filed as questions, not vulnerabili
 
 ## Hold Labels for Sensitive Paths
 
-A PR touching certain paths is automatically tagged with a `hold:audit-*` label and blocked from merging until a reviewer removes it: `check-hold-label` (`no-hold-label.yml`) is a required status check in `.asf.yaml`, and it fails while any `hold:*` label is present.
+A PR touching certain paths is automatically tagged with a `hold:audit-*` label, which stays on the PR until a reviewer removes it. While a `hold*` label is applied, `hold-label-ci-gate.yml` cancels the PR's in-progress CI runs, and it re-runs them once the last hold label is removed.
 
-The labels, the paths that trigger each one, and what to check before removing it are kept in one place, the [Audit Hold Paths](https://github.com/apache/superset/wiki/Audit-Hold-Paths) wiki page (raw markdown: `https://raw.githubusercontent.com/wiki/apache/superset/Audit-Hold-Paths.md`). `wiki-labeler.yml` reads that page, so it is always what CI enforces. Read the section for a label before acting on a PR that carries it.
+The labels, the paths that trigger each one, and what to check before removing it are kept in one place, the [Audit Hold Paths](https://github.com/apache/superset/wiki/Audit-Hold-Paths) wiki page (raw markdown: `https://raw.githubusercontent.com/wiki/apache/superset/Audit-Hold-Paths.md`). `wiki-labeler.yml` reads that page, so it is always what CI applies. Read the section for a label before acting on a PR that carries it.
 
 Removing the label is an explicit acknowledgment that the specific risk described there was checked and is either not present or has been addressed - not a formality to clear once the rest of the review looks fine.
 

@@ -16,8 +16,6 @@ permissions:
   contents: read
 
 jobs:
-  # no-hold-label.yml waits on this job by name before it reads a PR's
-  # labels, so keep the two in step if this is renamed.
   wiki-labeler:
     name: wiki-labeler
     permissions:
