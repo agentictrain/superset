@@ -229,6 +229,14 @@ effect after `systemctl --user daemon-reload` and a restart. The user has
 lingering enabled, so the service runs without a login session and starts at
 boot. `Restart=always` brings it back 5 seconds after a crash.
 
+- `./dev-update-light-start.sh` links the unit if needed, enables it at boot,
+  starts it, and fails with the service status if it doesn't come up. It
+  warns when lingering is off. If the service is already running, it leaves it
+  running and does not restart it.
+- `./dev-update-light-stop.sh` stops the service and disables it, which also
+  removes the link from `~/.config/systemd/user/`. The stack keeps running;
+  only the updates stop. It is safe to run when the service is not installed.
+
 Every `POLL_SECONDS` (5 in the unit), the script does this:
 
 1. If the stack's `superset-light` container is not running, it writes `!`
@@ -395,10 +403,10 @@ value.
 ./dev-update-light.sh [--loop]            # update the running light stack if *-latest moved (once, or every $POLL_SECONDS)
 
 # Auto-update service
+./dev-update-light-start.sh                          # install, enable at boot and start
+./dev-update-light-stop.sh                           # stop and disable (the stack keeps running)
 systemctl --user status superset-light-update
 systemctl --user restart superset-light-update       # after editing the script or the unit (unit: daemon-reload first)
-systemctl --user disable --now superset-light-update # turn it off
-systemctl --user enable --now ~/dev/superset/deploy/local/superset-light-update.service  # install
 tail -c 300 ~/.cache/superset-light-update.log
 
 # Raw compose, with the same files the script uses
@@ -445,6 +453,7 @@ SUPERSET_LOAD_EXAMPLES=no ./dev-up.sh
 | `deploy/local/leak-check.sh` | script | Tracked since commit `e0edfe2d88`. The image leak check that CI and `dev-push-light.sh` share |
 | `.github/workflows/deploy-light-images.yml` | workflow | New in commit `e0edfe2d88`. Builds and publishes the light images on every push to `deploy` |
 | `dev-update-light.sh` | script | Tracked. Updates the running light stack when `*-latest` moves; see [Automatic updates](#automatic-updates) |
+| `dev-update-light-start.sh`, `dev-update-light-stop.sh` | scripts | Tracked. Start/enable and stop/disable the updater service |
 | `deploy/local/superset-light-update.service` | systemd user unit | Tracked. Linked into `~/.config/systemd/user/`; runs `dev-update-light.sh --loop` |
 | `.env`, `.env.light` | generated | Both in `.gitignore` |
 | `docker-compose.override.yml` | generated | In `.gitignore` again since commit `213218154b`, which also untracked it. Commit `a95e8ab7d0` had committed a copy with the Tailscale IP. That copy is still in the published history, and the history was not rewritten |
