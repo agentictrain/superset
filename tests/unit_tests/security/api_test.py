@@ -273,8 +273,24 @@ def counted_user() -> Any:
         yield counted
     finally:
         db.session.rollback()
-        db.session.delete(db.session.get(User, user_id))
+        stored = db.session.get(User, user_id)
+        stored.changed_by_fk = None
+        stored.created_by_fk = None
+        db.session.flush()
+        db.session.delete(stored)
         db.session.commit()
+
+
+@pytest.fixture
+def acting_user(mocker: Any, counted_user: User) -> User:
+    """Authenticate the request as ``counted_user`` (FAB reads ``current_user.id``)."""
+    mocker.patch.object(
+        SupersetSecurityManager,
+        "current_user",
+        new_callable=mocker.PropertyMock,
+        return_value=counted_user,
+    )
+    return counted_user
 
 
 def _stored_login_count(client: Any, user_id: int) -> int:
@@ -285,23 +301,23 @@ def _stored_login_count(client: Any, user_id: int) -> int:
 
 @pytest.mark.parametrize("value", [7, 0])
 def test_put_user_updates_login_count(
-    client: Any, full_api_access: None, counted_user: User, value: int
+    client: Any, full_api_access: None, acting_user: User, value: int
 ) -> None:
     response = client.put(
-        f"/api/v1/security/users/{counted_user.id}", json={"login_count": value}
+        f"/api/v1/security/users/{acting_user.id}", json={"login_count": value}
     )
     assert response.status_code == 200
-    assert _stored_login_count(client, counted_user.id) == value
+    assert _stored_login_count(client, acting_user.id) == value
 
 
 def test_put_user_without_login_count_leaves_it_unchanged(
-    client: Any, full_api_access: None, counted_user: User
+    client: Any, full_api_access: None, acting_user: User
 ) -> None:
     response = client.put(
-        f"/api/v1/security/users/{counted_user.id}", json={"first_name": "New"}
+        f"/api/v1/security/users/{acting_user.id}", json={"first_name": "New"}
     )
     assert response.status_code == 200
-    assert _stored_login_count(client, counted_user.id) == 5
+    assert _stored_login_count(client, acting_user.id) == 5
 
 
 @pytest.mark.parametrize("value", [-1, 1.5, "abc", None])
