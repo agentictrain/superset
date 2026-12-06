@@ -1,12 +1,26 @@
 {
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.command // \"\"' | grep -qE '^git commit' && cd \"$CLAUDE_PROJECT_DIR\" && echo '🔍 Running pre-commit before commit...' && pre-commit run || true"
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
+    "pstack@pstack-claude": true,
     "fia@fia-plugin": true
   },
   "extraKnownMarketplaces": {
     "fia-plugin": {
       "source": {
-        "repo": "agentictrain/fia-plugin",
-        "source": "github"
+        "source": "github",
+        "repo": "agentictrain/fia-plugin"
       }
     }
   },
