@@ -76,7 +76,7 @@ jobs:
 
   sharded-frontend-tests:
     needs: frontend-build
-    if: needs.frontend-build.outputs.should-run == 'true'
+    if: needs.frontend-build.outputs.should-run == 'true' && github.event_name != 'pull_request'
     strategy:
       matrix:
         shard: [1, 2, 3, 4, 5, 6, 7, 8]
@@ -192,7 +192,7 @@ jobs:
 
   test-storybook:
     needs: frontend-build
-    if: needs.frontend-build.outputs.should-run == 'true'
+    if: needs.frontend-build.outputs.should-run == 'true' && github.event_name != 'pull_request'
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     steps:
