@@ -64,8 +64,8 @@ const MAX_REVIEW_REQUESTS = 15;
 
 /**
  * Labels a page can never assign unless it is listed for that page above:
- * - anything containing "hold", because no-hold-label.yml blocks a merge
- *   on any label containing that word;
+ * - anything containing "hold", because hold-label-ci-gate.yml cancels
+ *   a PR's CI runs while such a label is applied;
  * - the showtime labels, which start preview environments;
  * - a label another page owns.
  * The path labeler also removes its labels from PRs that do not match, so
@@ -335,8 +335,8 @@ async function writePathConfig({ context, core }, { required = ['holds'], option
 /**
  * wiki-labeler.yml: request reviews from the reviewers the pages name for
  * the PR's path labels and for the rosters its author is on. Never throws:
- * the labels are what gate a merge, and no-hold-label.yml needs the job to
- * succeed.
+ * a failure here would mark the labeler run failed even though its labels
+ * were applied.
  */
 async function requestReviews({ github, context, core }, pathReviewers) {
   const pull_number = context.payload.pull_request.number;
