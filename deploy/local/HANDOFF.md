@@ -8,6 +8,10 @@ images on every push to `deploy` of `agentictrain/superset`.
 still works but is not extended. The workflow and `deploy/local/leak-check.sh`
 are committed on `deploy` (PRs #1 and #2). The rest of this work is untracked.
 
+Since 2026-12-06 the systemd user service `superset-light-update` checks the
+registry every 5 seconds and updates the running light stack when CI publishes
+new images. See [Automatic updates](#automatic-updates).
+
 Verified on 2026-12-05:
 
 - Run 47524841883 (merge commit `83acd3ff7211`) went green. `build` pushed
@@ -214,6 +218,75 @@ already in the registry, it skips the build and only moves `*-latest` to them
 - The full stack is unchanged. It still builds locally, and its generated
   `docker-compose.override.yml` is byte-identical to before.
 
+## Automatic updates
+
+`dev-update-light.sh` keeps the running light stack on the newest
+`*-latest` images. The systemd user service `superset-light-update` runs
+`dev-update-light.sh --loop` from the unit file
+`deploy/local/superset-light-update.service`. The unit is linked into
+`~/.config/systemd/user/`, not copied, so edits to the tracked file take
+effect after `systemctl --user daemon-reload` and a restart. The user has
+lingering enabled, so the service runs without a login session and starts at
+boot. `Restart=always` brings it back 5 seconds after a crash.
+
+Every `POLL_SECONDS` (5 in the unit), the script does this:
+
+1. If the stack's `superset-light` container is not running, it writes `!`
+   to the log and does nothing else. It never starts a stopped stack.
+2. It reads the `image:` lines from `docker-compose-light.override.yml`. A
+   stack started with `--build` has none, so the script writes nothing and
+   stops there.
+3. It writes `.` to the log. For each image, it sends an anonymous HEAD request
+   for the tag's manifest to Docker Hub and compares the `Docker-Content-Digest`
+   header with the image's local `RepoDigests`.
+4. If any digest differs, it logs the new digests, runs `compose pull -q` and
+   `compose up -d`, and logs `stack updated`. `up -d` recreates only the
+   containers whose image changed. It also runs `superset-init-light` again,
+   which applies migrations.
+
+The log is `~/.cache/superset-light-update.log`. Quiet periods look like
+`!!!!....`, one mark per poll. A timestamped line starts on a new line:
+
+```
+......
+2026-12-06T12:17:40+01:00 new images: docker.io/josemanuelnavarro/superset-dev:node-latest -> sha256:ce4a9604…
+2026-12-06T12:18:21+01:00 stack updated
+....
+```
+
+A failure is logged as `registry check failed for <image>`, `pull failed` or
+`compose up failed`, and the loop tries again on the next poll.
+
+### Design decisions
+
+- HEAD requests, not `docker pull`. Docker Hub does not count a manifest HEAD
+  against the pull rate limit: `ratelimit-remaining` stayed at 100 after the
+  checks. A `docker pull` on every poll would use up the anonymous limit,
+  which everyone on this host's IP shares. The script runs `docker pull` only
+  when a digest changed.
+- One registry token is reused for 240 seconds (tokens last 300), so a poll
+  costs two HEAD requests and no token request.
+- A systemd service, not cron. Cron can't run more often than once a minute.
+- `flock` on `$XDG_RUNTIME_DIR/superset-light-update.lock` allows only one
+  checker at a time. A second copy exits with `another dev-update-light.sh is
+  running`. `dev-up.sh` does not take the lock.
+- The script does not wait for `/health` after an update, the way
+  `dev-up.sh` does. If an image is broken, the stack stays broken until
+  someone reads the log.
+
+### Verified on 2026-12-06
+
+- With nothing changed, a run wrote only `.`. With the stack down, it wrote
+  only `!`.
+- A simulated update: the local `node-latest` tag was pointed at another image.
+  The script found the mismatch, pulled (which restored the tag), ran
+  `up -d` (init ran again and exited 0), and the next poll found nothing to
+  update.
+- With `docker ps` stubbed to report the stack as up, 3 polls sent 6 HEAD
+  requests and 1 token request.
+- The service runs from the linked unit, writes `!` while the stack is down
+  and `.` while it is up.
+
 ## CI: deploy-light-images workflow
 
 `.github/workflows/deploy-light-images.yml` on `agentictrain/superset`
@@ -319,6 +392,14 @@ value.
 ./dev-push-light.sh [--push] [--force]    # build the light images from HEAD, leak-check, and with --push publish
 ./dev-push-light.sh --check IMAGE         # leak check only
 ./dev-up.sh [--light] --down              # stop; volumes (data) are kept
+./dev-update-light.sh [--loop]            # update the running light stack if *-latest moved (once, or every $POLL_SECONDS)
+
+# Auto-update service
+systemctl --user status superset-light-update
+systemctl --user restart superset-light-update       # after editing the script or the unit (unit: daemon-reload first)
+systemctl --user disable --now superset-light-update # turn it off
+systemctl --user enable --now ~/dev/superset/deploy/local/superset-light-update.service  # install
+tail -c 300 ~/.cache/superset-light-update.log
 
 # Raw compose, with the same files the script uses
 docker compose -p superset ps                       # full stack, loads .env and the override automatically
@@ -363,10 +444,12 @@ SUPERSET_LOAD_EXAMPLES=no ./dev-up.sh
 | `dev-push-light.sh` | script | Untracked; listed in `.git/info/exclude`. Local fallback for CI. It builds the needles file and calls `leak-check.sh` |
 | `deploy/local/leak-check.sh` | script | Tracked since commit `e0edfe2d88`. The image leak check that CI and `dev-push-light.sh` share |
 | `.github/workflows/deploy-light-images.yml` | workflow | New in commit `e0edfe2d88`. Builds and publishes the light images on every push to `deploy` |
+| `dev-update-light.sh` | script | Tracked. Updates the running light stack when `*-latest` moves; see [Automatic updates](#automatic-updates) |
+| `deploy/local/superset-light-update.service` | systemd user unit | Tracked. Linked into `~/.config/systemd/user/`; runs `dev-update-light.sh --loop` |
 | `.env`, `.env.light` | generated | Both in `.gitignore` |
 | `docker-compose.override.yml` | generated | In `.gitignore` again since commit `213218154b`, which also untracked it. Commit `a95e8ab7d0` had committed a copy with the Tailscale IP. That copy is still in the published history, and the history was not rewritten |
 | `docker-compose-light.override.yml` | generated | In `.gitignore` |
-| `deploy/local/HANDOFF.md` | this file | Untracked. The rest of `deploy/local/` is untracked as well, except `leak-check.sh` |
+| `deploy/local/HANDOFF.md` | this file | Tracked since commit `7695c82509` |
 
 The scripts regenerate these env and override files on every run, so edit the
 scripts, not the files.
@@ -376,6 +459,13 @@ scripts, not the files.
 - Docker Hub allows this account 200 pulls per 6 hours. `pull_policy: always`
   checks the registry on every `./dev-up-light.sh`. An unchanged image costs a
   manifest check, not a layer download.
+- The auto-update service sends about 35,000 HEAD requests a day to Docker
+  Hub. They don't count against the pull limit, but Docker Hub could still
+  throttle them. If the log shows `registry check failed`, raise
+  `POLL_SECONDS` in the unit file.
+- The light stack's Postgres data lives in the named volume
+  `superset-light_db_home_light`. It survives `--down`, restarts and image
+  updates; only `down -v` or `docker volume rm` deletes it.
 - Pushed images are public. Rerun the leak check whenever you change what the
   Dockerfile copies, and never add host files to the committed tree.
 
@@ -384,9 +474,6 @@ scripts, not the files.
 - `chmod` prints `Operation not permitted` for the root-owned mount stubs
   (`superset-websocket/dist`, `node_modules`, `config.json`). This is expected
   and harmless.
-- As of 2026-12-05 the light stack has no volumes; they were removed after its
-  last run. The next `./dev-up-light.sh` is a cold start: it creates a new
-  database and loads the examples again.
 - Redis logs a `vm.overcommit_memory` warning. It's harmless for dev, and fixing
   it needs root.
 - If the frontend reports `ENOSPC ... file watchers`, raise
