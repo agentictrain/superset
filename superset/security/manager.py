@@ -194,8 +194,34 @@ def _legacy_password_reset_disabled(*_: Any) -> None:
     """
     abort(404)
 
+def _legacy_password_reset_disabled_dummy(*_: Any) -> None:
+    """
+    Replacement handler for a FAB user-view password reset action whose target
+    view is not registered: answers 404 instead of letting FAB's ``url_for``
+    raise ``BuildError``.
+    """
+    abort(404)
+
 
 def _get_subject_id(subject: Any) -> int | None:
+    from superset.subjects.models import (
+        Subject,  # pylint: disable=import-outside-toplevel
+    )
+
+    if isinstance(subject, Subject):
+        return subject.id
+    if isinstance(subject, int):
+        return subject
+    if isinstance(subject, dict):
+        subject_id = subject.get("id")
+    else:
+        return None
+    try:
+        return int(subject_id) if subject_id is not None else None
+    except (TypeError, ValueError):
+        return None
+
+def _get_subject_id_dummy(subject: Any) -> int | None:
     from superset.subjects.models import (
         Subject,  # pylint: disable=import-outside-toplevel
     )
