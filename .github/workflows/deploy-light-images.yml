@@ -1,12 +1,12 @@
 # Build the light stack's two dev images (docker-compose-light.yml) on every
-# push to deploy and publish them to Docker Hub, the same contract as
+# push to master and publish them to Docker Hub, the same contract as
 # dev-push-light.sh: <repo>:{backend,node}-<sha12> plus *-latest.
 name: Deploy light images
 
 on:
   push:
     branches:
-      - "deploy"
+      - "master"
   workflow_dispatch:
     inputs:
       force:
@@ -116,15 +116,15 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
-      - name: Check that this commit is still the tip of deploy
+      - name: Check that this commit is still the tip of master
         id: tip
         run: |
-          tip=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" refs/heads/deploy | cut -f1)
+          tip=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY" refs/heads/master | cut -f1)
           if [ "$tip" = "$GITHUB_SHA" ]; then
             echo "move=true" >> "$GITHUB_OUTPUT"
           else
             echo "move=false" >> "$GITHUB_OUTPUT"
-            echo "\`*-latest\` not moved: deploy is at \`$tip\`, this run built \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
+            echo "\`*-latest\` not moved: master is at \`$tip\`, this run built \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Log in to Docker Hub
