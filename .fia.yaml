@@ -1,1 +1,3 @@
 plan_approval_required: always
+
+verbose: true
