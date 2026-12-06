@@ -253,3 +253,63 @@ def test_users_api_returns_audit_user_names(client: Any, full_api_access: None) 
         db.session.delete(created)
         db.session.delete(creator)
         db.session.commit()
+
+
+@pytest.fixture
+def counted_user() -> Any:
+    """A user whose ``login_count`` is 5, removed after the test."""
+    counted = User(
+        first_name="Count",
+        last_name="Er",
+        username="login_count_user",
+        email="login_count_user@example.org",
+        active=True,
+        login_count=5,
+    )
+    db.session.add(counted)
+    db.session.commit()
+    user_id = counted.id
+    try:
+        yield counted
+    finally:
+        db.session.rollback()
+        db.session.delete(db.session.get(User, user_id))
+        db.session.commit()
+
+
+def _stored_login_count(client: Any, user_id: int) -> int:
+    response = client.get(f"/api/v1/security/users/{user_id}")
+    assert response.status_code == 200
+    return response.json["result"]["login_count"]
+
+
+@pytest.mark.parametrize("value", [7, 0])
+def test_put_user_updates_login_count(
+    client: Any, full_api_access: None, counted_user: User, value: int
+) -> None:
+    response = client.put(
+        f"/api/v1/security/users/{counted_user.id}", json={"login_count": value}
+    )
+    assert response.status_code == 200
+    assert _stored_login_count(client, counted_user.id) == value
+
+
+def test_put_user_without_login_count_leaves_it_unchanged(
+    client: Any, full_api_access: None, counted_user: User
+) -> None:
+    response = client.put(
+        f"/api/v1/security/users/{counted_user.id}", json={"first_name": "New"}
+    )
+    assert response.status_code == 200
+    assert _stored_login_count(client, counted_user.id) == 5
+
+
+@pytest.mark.parametrize("value", [-1, 1.5, "abc", None])
+def test_put_user_rejects_invalid_login_count(
+    client: Any, full_api_access: None, counted_user: User, value: Any
+) -> None:
+    response = client.put(
+        f"/api/v1/security/users/{counted_user.id}", json={"login_count": value}
+    )
+    assert response.status_code == 400
+    assert _stored_login_count(client, counted_user.id) == 5
