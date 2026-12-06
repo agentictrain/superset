@@ -24,7 +24,7 @@ from superset import db
 from superset.constants import RouteMethod
 from superset.extensions import csrf
 from superset.security.api import RlsRuleSchema, UserRegistrationsRestAPI
-from superset.security.manager import SupersetSecurityManager
+from superset.security.manager import SupersetSecurityManager, SupersetUserApi
 
 
 @pytest.mark.parametrize(
@@ -313,3 +313,8 @@ def test_put_user_rejects_invalid_login_count(
     )
     assert response.status_code == 400
     assert _stored_login_count(client, counted_user.id) == 5
+
+
+def test_login_count_is_editable_but_not_settable_on_creation() -> None:
+    assert "login_count" in SupersetUserApi.edit_model_schema.fields
+    assert "login_count" not in SupersetUserApi.add_model_schema.fields
