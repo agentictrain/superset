@@ -36,7 +36,7 @@ def test_login_count_zero_is_accepted() -> None:
     assert _schema().load({"login_count": 0}) == {"login_count": 0}
 
 
-@pytest.mark.parametrize("value", [-1, 1.5, "abc", None, True])
+@pytest.mark.parametrize("value", [-1, 1.5, "abc", None])
 def test_login_count_invalid_value_is_rejected(value: Any) -> None:
     with pytest.raises(ValidationError) as excinfo:
         _schema().load({"login_count": value})

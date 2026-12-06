@@ -60,6 +60,7 @@ from flask_appbuilder.security.sqla.apis import GroupApi, RoleApi, UserApi
 from flask_appbuilder.security.sqla.apis.permission_view_menu.api import (
     PermissionViewMenuApi,
 )
+from flask_appbuilder.security.sqla.apis.user.schema import UserPutSchema
 from flask_appbuilder.security.sqla.manager import SecurityManager
 from flask_appbuilder.security.sqla.models import (
     assoc_group_role,
@@ -85,6 +86,7 @@ from flask_jwt_extended import get_jwt_identity, verify_jwt_in_request
 from flask_jwt_extended.exceptions import NoAuthorizationError
 from flask_login import AnonymousUserMixin, LoginManager
 from jwt.api_jwt import _jwt_global_obj
+from marshmallow import fields, validate
 from sqlalchemy import (
     and_,
     func as sa_func,
@@ -590,6 +592,17 @@ class UserSearchFilter(BaseAllTextFilter):  # pylint: disable=too-few-public-met
         ]
 
 
+class SupersetUserPutSchema(UserPutSchema):
+    """FAB's user PUT schema plus an optional, non-negative ``login_count``."""
+
+    login_count = fields.Integer(
+        required=False,
+        allow_none=False,
+        strict=True,
+        validate=validate.Range(min=0),
+    )
+
+
 class SupersetUserApi(UserApi):
     """
     Overriding the UserApi to sync Subject rows, filter excluded users,
@@ -601,6 +614,7 @@ class SupersetUserApi(UserApi):
     fact.
     """
 
+    edit_model_schema = SupersetUserPutSchema()
     base_filters = [["username", ExcludeUsersFilter, lambda: []]]
     list_columns = UserApi.list_columns + [
         "created_by.first_name",
