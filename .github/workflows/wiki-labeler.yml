@@ -4,13 +4,7 @@ name: "Wiki Labeler"
 # them without a PR. The pages are indexed at
 # https://github.com/apache/superset/wiki/Labeling-Automation
 
-on: # zizmor: ignore[dangerous-triggers] - needs pull_request_target for a
-  # writable token on fork PRs; the scripts only read the opaque author
-  # login/number fields, never PR-controlled free text (title, body,
-  # branch), nothing is interpolated into a shell `run:`, and the checkout
-  # is of the base branch, never of PR code
-  pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review]
+on:
   issues:
     types: [opened]
 

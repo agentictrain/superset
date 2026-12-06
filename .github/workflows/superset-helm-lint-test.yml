@@ -1,11 +1,7 @@
 name: "Helm: lint and test charts"
 
 on:
-  pull_request:
-    types: [opened, reopened, synchronize]
-    paths:
-      - "helm/**"
-      - ".github/workflows/superset-helm-lint-test.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -2,11 +2,6 @@ name: 🎪 Superset Showtime
 
 # Sync on Showtime label changes and updates to PRs using Showtime.
 on:
-  # zizmor: ignore[dangerous-triggers] - required to react to PR label changes; PR code is
-  # only checked out and built after the maintainer-authorization gate (write/admin actors)
-  pull_request_target:
-    types: [labeled, unlabeled, synchronize, closed]
-
   # Manual testing
   workflow_dispatch:
     inputs:

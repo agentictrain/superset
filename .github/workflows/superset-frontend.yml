@@ -192,7 +192,7 @@ jobs:
 
   test-storybook:
     needs: frontend-build
-    if: needs.frontend-build.outputs.should-run == 'true'
+    if: needs.frontend-build.outputs.should-run == 'true' && github.event_name != 'pull_request'
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     steps:

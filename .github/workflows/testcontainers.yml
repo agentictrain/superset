@@ -23,16 +23,6 @@ on:
   schedule:
     - cron: "0 5 * * *"
   workflow_dispatch: {}
-  pull_request:
-    paths:
-      - ".github/workflows/testcontainers.yml"
-      - "tests/testcontainers/**"
-      - "!tests/testcontainers/versioning/**"
-      - "superset/db_engine_specs/**"
-      - "pyproject.toml"
-      - "requirements/development.in"
-      - "requirements/development.txt"
-
 concurrency:
   # Scoped by ref, not just workflow name -- otherwise every PR run and the
   # nightly cron share one group, and starting the workflow on another PR
