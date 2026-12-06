@@ -60,6 +60,7 @@ from flask_appbuilder.security.sqla.apis import GroupApi, RoleApi, UserApi
 from flask_appbuilder.security.sqla.apis.permission_view_menu.api import (
     PermissionViewMenuApi,
 )
+from flask_appbuilder.security.sqla.apis.user.schema import UserPutSchema
 from flask_appbuilder.security.sqla.manager import SecurityManager
 from flask_appbuilder.security.sqla.models import (
     assoc_group_role,
@@ -85,6 +86,7 @@ from flask_jwt_extended import get_jwt_identity, verify_jwt_in_request
 from flask_jwt_extended.exceptions import NoAuthorizationError
 from flask_login import AnonymousUserMixin, LoginManager
 from jwt.api_jwt import _jwt_global_obj
+from marshmallow import fields as marshmallow_fields, validate as marshmallow_validate
 from sqlalchemy import (
     and_,
     func as sa_func,
@@ -590,6 +592,21 @@ class UserSearchFilter(BaseAllTextFilter):  # pylint: disable=too-few-public-met
         ]
 
 
+class SupersetUserPutSchema(UserPutSchema):
+    """
+    FAB's user PUT schema plus ``login_count``, so an admin can correct the
+    counter. The field is optional, so a PUT that omits it leaves the stored
+    value unchanged, and ``strict`` rejects non-integer numbers such as 1.5.
+    """
+
+    login_count = marshmallow_fields.Integer(
+        required=False,
+        allow_none=False,
+        strict=True,
+        validate=marshmallow_validate.Range(min=0),
+    )
+
+
 class SupersetUserApi(UserApi):
     """
     Overriding the UserApi to sync Subject rows, filter excluded users,
@@ -625,6 +642,7 @@ class SupersetUserApi(UserApi):
         "changed_on",
     ]
     search_filters = {"username": [UserSearchFilter]}
+    edit_model_schema = SupersetUserPutSchema()
 
     def pre_add(self, item: Model) -> None:
         """Hash the password (FAB's own ``pre_add``), then sync the user's
