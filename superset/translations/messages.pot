@@ -9471,6 +9471,9 @@ msgstr ""
 msgid "Login count"
 msgstr ""
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr ""
 
