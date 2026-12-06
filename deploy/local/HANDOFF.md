@@ -3,7 +3,7 @@
 Status as of 2026-12-05: the operator uses only the light stack
 (`./dev-up-light.sh`). It pulls its two images from Docker Hub. The
 `deploy-light-images` GitHub Actions workflow builds and publishes those
-images on every push to `deploy` of `agentictrain/superset`.
+images on every push to `master` of `agentictrain/superset`.
 `./dev-push-light.sh` is the local fallback. The full stack (`./dev-up.sh`)
 still works but is not extended. The workflow and `deploy/local/leak-check.sh`
 are committed on `deploy` (PRs #1 and #2). The rest of this work is untracked.
@@ -304,8 +304,8 @@ in forks or upstream.
 
 ### Trigger
 
-Every push to `deploy` (each merged PR) starts a run. There is no path filter.
-Every push rebuilds, so `*-latest` always matches the tip of `deploy`. The GHA
+Every push to `master` (each merged PR) starts a run. There is no path filter.
+Every push rebuilds, so `*-latest` always matches the tip of `master`. The GHA
 layer cache keeps a rebuild short when the dependencies did not change. Runs
 go one at a time in commit order (`concurrency: deploy-light-images`).
 
@@ -317,7 +317,7 @@ The run has three jobs:
    runs `deploy/local/leak-check.sh`, logs in and pushes only its SHA tag.
 3. `publish` moves `backend-latest` and `node-latest` to the SHA tags with
    `docker buildx imagetools create`, but only when the commit is still the
-   tip of `deploy`. An older run never moves `*-latest` back. The step
+   tip of `master`. An older run never moves `*-latest` back. The step
    summary lists the digests.
 
 A rerun after a partial failure finishes the job. A rerun of a green run skips
@@ -360,7 +360,7 @@ docker buildx imagetools create --prefer-index=false --tag $REPO:backend-latest 
 docker buildx imagetools create --prefer-index=false --tag $REPO:node-latest $REPO:node-$OLD
 ```
 
-The next push to `deploy` moves `*-latest` forward again.
+The next push to `master` moves `*-latest` forward again.
 
 ### Why CI skips the value scan
 
@@ -451,7 +451,7 @@ SUPERSET_LOAD_EXAMPLES=no ./dev-up.sh
 | `dev-up.sh`, `dev-up-light.sh` | scripts | Listed in `.git/info/exclude`, but commit `a95e8ab7d0` on the `deploy` branch tracks the earlier versions, so git shows the new `dev-up.sh` as modified |
 | `dev-push-light.sh` | script | Untracked; listed in `.git/info/exclude`. Local fallback for CI. It builds the needles file and calls `leak-check.sh` |
 | `deploy/local/leak-check.sh` | script | Tracked since commit `e0edfe2d88`. The image leak check that CI and `dev-push-light.sh` share |
-| `.github/workflows/deploy-light-images.yml` | workflow | New in commit `e0edfe2d88`. Builds and publishes the light images on every push to `deploy` |
+| `.github/workflows/deploy-light-images.yml` | workflow | New in commit `e0edfe2d88`. Builds and publishes the light images on every push to `master` |
 | `dev-update-light.sh` | script | Tracked. Updates the running light stack when `*-latest` moves; see [Automatic updates](#automatic-updates) |
 | `dev-update-light-start.sh`, `dev-update-light-stop.sh` | scripts | Tracked. Start/enable and stop/disable the updater service |
 | `deploy/local/superset-light-update.service` | systemd user unit | Tracked. Linked into `~/.config/systemd/user/`; runs `dev-update-light.sh --loop` |
