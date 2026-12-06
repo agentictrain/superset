@@ -47,7 +47,7 @@ const user: UserObject = {
   first_name: 'Jane',
   last_name: 'Doe',
   last_login: '',
-  login_count: 0,
+  login_count: 5,
   roles: [{ id: 1, name: 'Admin' }],
   username: 'jane',
   groups: [],
@@ -182,7 +182,6 @@ test('edit mode shows the audit info as read-only text', () => {
 
   [
     ['Last login', '11/20/2026 9:15:30 AM'],
-    ['Login count', '12'],
     ['Fail login count', '3'],
     ['Created on', '01/05/2026 8:00:00 AM'],
     ['Created by', 'Ada Lovelace'],
@@ -193,7 +192,8 @@ test('edit mode shows the audit info as read-only text', () => {
     expect(screen.getByText(value)).toBeInTheDocument();
   });
   expect(screen.queryByDisplayValue('Ada Lovelace')).not.toBeInTheDocument();
-  expect(screen.queryByDisplayValue('12')).not.toBeInTheDocument();
+  // The only "Login count" left is the editable form field label.
+  expect(screen.getAllByText('Login count')).toHaveLength(1);
 });
 
 test('audit info falls back for a user that never logged in and has no creator', () => {
@@ -215,7 +215,7 @@ test('audit info falls back for a user that never logged in and has no creator',
   expandAuditInfo();
 
   expect(screen.getAllByText('N/A')).toHaveLength(5);
-  expect(screen.getAllByText('0')).toHaveLength(2);
+  expect(screen.getAllByText('0')).toHaveLength(1);
 });
 
 test('audit fields stay out of the update payload', async () => {
@@ -236,6 +236,7 @@ test('audit fields stay out of the update payload', async () => {
     'first_name',
     'groups',
     'last_name',
+    'login_count',
     'roles',
     'username',
   ]);
@@ -262,4 +263,70 @@ test('a new password without confirmation blocks saving', async () => {
   ).toBeInTheDocument();
   expect(fetchMock.callHistory.calls(userEndpoint)).toHaveLength(0);
   expect(props.onSave).not.toHaveBeenCalled();
+});
+
+const loginCountInput = () => screen.getByRole('spinbutton');
+
+test('edit mode shows the login count input pre-filled', () => {
+  render(<UserListEditModal {...props} />);
+
+  expect(screen.getByText('Login count')).toBeInTheDocument();
+  expect(loginCountInput()).toHaveValue('5');
+});
+
+test('add mode has no login count field', () => {
+  render(<UserListAddModal {...props} />);
+
+  expect(screen.queryByText('Login count')).not.toBeInTheDocument();
+});
+
+test('saving a changed login count of 0 sends it in the payload', async () => {
+  fetchMock.put(userEndpoint, { status: 200, body: {} });
+  render(<UserListEditModal {...props} />);
+
+  fireEvent.change(loginCountInput(), { target: { value: '0' } });
+  await waitFor(() => expect(saveButton()).toBeEnabled());
+  fireEvent.click(saveButton());
+
+  await waitFor(() => expect(props.onSave).toHaveBeenCalledTimes(1));
+  expect(lastPutPayload().login_count).toBe(0);
+});
+
+test('clearing the login count blocks saving', async () => {
+  fetchMock.put(userEndpoint, { status: 200, body: {} });
+  render(<UserListEditModal {...props} />);
+
+  fireEvent.change(loginCountInput(), { target: { value: '' } });
+
+  expect(
+    await screen.findByText('Login count is required'),
+  ).toBeInTheDocument();
+  expect(fetchMock.callHistory.calls(userEndpoint)).toHaveLength(0);
+});
+
+test('the login count input does not keep a negative or decimal value', async () => {
+  render(<UserListEditModal {...props} />);
+
+  fireEvent.change(loginCountInput(), { target: { value: '-3' } });
+  fireEvent.blur(loginCountInput());
+  await waitFor(() => expect(loginCountInput()).not.toHaveValue('-3'));
+
+  fireEvent.change(loginCountInput(), { target: { value: '1.5' } });
+  fireEvent.blur(loginCountInput());
+  await waitFor(() => expect(loginCountInput()).not.toHaveValue('1.5'));
+});
+
+test('a user without a login count opens with 0 and saves 0', async () => {
+  fetchMock.put(userEndpoint, { status: 200, body: {} });
+  render(<UserListEditModal {...props} user={{ ...user, login_count: null }} />);
+
+  expect(loginCountInput()).toHaveValue('0');
+  fireEvent.change(screen.getByPlaceholderText("Enter the user's last name"), {
+    target: { value: 'Smith' },
+  });
+  await waitFor(() => expect(saveButton()).toBeEnabled());
+  fireEvent.click(saveButton());
+
+  await waitFor(() => expect(props.onSave).toHaveBeenCalledTimes(1));
+  expect(lastPutPayload().login_count).toBe(0);
 });
