@@ -86,7 +86,8 @@ from flask_jwt_extended import get_jwt_identity, verify_jwt_in_request
 from flask_jwt_extended.exceptions import NoAuthorizationError
 from flask_login import AnonymousUserMixin, LoginManager
 from jwt.api_jwt import _jwt_global_obj
-from marshmallow import fields as marshmallow_fields, validate as marshmallow_validate
+from marshmallow import fields as marshmallow_fields
+from marshmallow import validate as marshmallow_validate
 from sqlalchemy import (
     and_,
     func as sa_func,
