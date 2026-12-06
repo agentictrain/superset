@@ -182,7 +182,6 @@ test('edit mode shows the audit info as read-only text', () => {
 
   [
     ['Last login', '11/20/2026 9:15:30 AM'],
-    ['Login count', '12'],
     ['Fail login count', '3'],
     ['Created on', '01/05/2026 8:00:00 AM'],
     ['Created by', 'Ada Lovelace'],
@@ -193,7 +192,10 @@ test('edit mode shows the audit info as read-only text', () => {
     expect(screen.getByText(value)).toBeInTheDocument();
   });
   expect(screen.queryByDisplayValue('Ada Lovelace')).not.toBeInTheDocument();
-  expect(screen.queryByDisplayValue('12')).not.toBeInTheDocument();
+  expect(screen.getAllByText('Login count')).toHaveLength(1);
+  expect(screen.getByRole('spinbutton', { name: 'Login count' })).toHaveValue(
+    '12',
+  );
 });
 
 test('audit info falls back for a user that never logged in and has no creator', () => {
@@ -215,7 +217,7 @@ test('audit info falls back for a user that never logged in and has no creator',
   expandAuditInfo();
 
   expect(screen.getAllByText('N/A')).toHaveLength(5);
-  expect(screen.getAllByText('0')).toHaveLength(2);
+  expect(screen.getAllByText('0')).toHaveLength(1);
 });
 
 test('audit fields stay out of the update payload', async () => {
@@ -236,6 +238,7 @@ test('audit fields stay out of the update payload', async () => {
     'first_name',
     'groups',
     'last_name',
+    'login_count',
     'roles',
     'username',
   ]);
@@ -262,4 +265,59 @@ test('a new password without confirmation blocks saving', async () => {
   ).toBeInTheDocument();
   expect(fetchMock.callHistory.calls(userEndpoint)).toHaveLength(0);
   expect(props.onSave).not.toHaveBeenCalled();
+});
+
+test('edit mode shows the login count as an editable number', () => {
+  render(<UserListEditModal {...props} user={auditedUser} />);
+
+  expect(screen.getByRole('spinbutton', { name: 'Login count' })).toHaveValue(
+    '12',
+  );
+});
+
+test('add mode has no login count field', () => {
+  render(<UserListAddModal {...props} />);
+
+  expect(
+    screen.queryByRole('spinbutton', { name: 'Login count' }),
+  ).not.toBeInTheDocument();
+});
+
+test('the changed login count is sent in the update payload', async () => {
+  fetchMock.put(userEndpoint, { status: 200, body: {} });
+  render(<UserListEditModal {...props} user={auditedUser} />);
+
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Login count' }), {
+    target: { value: '0' },
+  });
+  await waitFor(() => expect(saveButton()).toBeEnabled());
+  fireEvent.click(saveButton());
+
+  await waitFor(() => expect(props.onSave).toHaveBeenCalledTimes(1));
+  expect(lastPutPayload().login_count).toBe(0);
+});
+
+test('clearing the login count blocks saving', async () => {
+  fetchMock.put(userEndpoint, { status: 200, body: {} });
+  render(<UserListEditModal {...props} user={auditedUser} />);
+
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Login count' }), {
+    target: { value: '' },
+  });
+
+  await waitFor(() => expect(saveButton()).toBeDisabled());
+  expect(fetchMock.callHistory.calls(userEndpoint)).toHaveLength(0);
+});
+
+test('the login count input rejects negative and decimal values', async () => {
+  render(<UserListEditModal {...props} user={auditedUser} />);
+  const input = screen.getByRole('spinbutton', { name: 'Login count' });
+
+  expect(input).toHaveAttribute('aria-valuemin', '0');
+  fireEvent.change(input, { target: { value: '-3' } });
+  fireEvent.blur(input);
+  await waitFor(() => expect(input).toHaveValue('0'));
+  fireEvent.change(input, { target: { value: '2.5' } });
+  fireEvent.blur(input);
+  await waitFor(() => expect(input.getAttribute('value')).toMatch(/^\d+$/));
 });

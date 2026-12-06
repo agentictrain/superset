@@ -14109,6 +14109,10 @@
             "description": "The user's last name",
             "type": "string"
           },
+          "login_count": {
+            "minimum": 0,
+            "type": "integer"
+          },
           "password": {
             "description": "The user's password for authentication",
             "type": "string"
