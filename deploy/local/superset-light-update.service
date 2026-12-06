@@ -1,0 +1,33 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+
+# systemd user unit: runs dev-update-light.sh --loop, which updates the light stack
+# when CI publishes new *-latest images. Install by linking this file:
+#   systemctl --user enable --now ~/dev/superset/deploy/local/superset-light-update.service
+# Needs lingering (loginctl show-user $USER -p Linger) to run without a login session.
+[Unit]
+Description=Update the superset-light compose stack when new images are published
+
+[Service]
+ExecStart=%h/dev/superset/dev-update-light.sh --loop
+Environment=POLL_SECONDS=5
+StandardOutput=append:%h/.cache/superset-light-update.log
+StandardError=append:%h/.cache/superset-light-update.log
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
