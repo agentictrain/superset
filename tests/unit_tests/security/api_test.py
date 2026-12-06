@@ -253,3 +253,65 @@ def test_users_api_returns_audit_user_names(client: Any, full_api_access: None) 
         db.session.delete(created)
         db.session.delete(creator)
         db.session.commit()
+
+
+@pytest.fixture
+def login_count_user() -> Any:
+    """A user whose ``login_count`` is 5, removed after the test."""
+    user = User(
+        first_name="Login",
+        last_name="Counter",
+        username="login_counter",
+        email="login_counter@example.org",
+        active=True,
+        login_count=5,
+    )
+    db.session.add(user)
+    db.session.commit()
+    user_id = user.id
+    try:
+        yield user_id
+    finally:
+        db.session.rollback()
+        db.session.delete(db.session.get(User, user_id))
+        db.session.commit()
+
+
+def _stored_login_count(client: Any, user_id: int) -> int:
+    response = client.get(f"/api/v1/security/users/{user_id}")
+    assert response.status_code == 200
+    return response.json["result"]["login_count"]
+
+
+def test_user_put_login_count_persists(
+    client: Any, full_api_access: None, login_count_user: int
+) -> None:
+    """An admin can set a user's ``login_count`` through the users API."""
+    response = client.put(
+        f"/api/v1/security/users/{login_count_user}", json={"login_count": 7}
+    )
+    assert response.status_code == 200
+    assert _stored_login_count(client, login_count_user) == 7
+
+
+@pytest.mark.parametrize("value", [-1, 1.5, "abc", None])
+def test_user_put_login_count_rejects_invalid(
+    client: Any, full_api_access: None, login_count_user: int, value: Any
+) -> None:
+    """A negative, fractional, non-numeric or null ``login_count`` is a 400."""
+    response = client.put(
+        f"/api/v1/security/users/{login_count_user}", json={"login_count": value}
+    )
+    assert response.status_code == 400
+    assert _stored_login_count(client, login_count_user) == 5
+
+
+def test_user_put_without_login_count_keeps_it(
+    client: Any, full_api_access: None, login_count_user: int
+) -> None:
+    """A PUT that omits ``login_count`` leaves the stored value unchanged."""
+    response = client.put(
+        f"/api/v1/security/users/{login_count_user}", json={"first_name": "New"}
+    )
+    assert response.status_code == 200
+    assert _stored_login_count(client, login_count_user) == 5
