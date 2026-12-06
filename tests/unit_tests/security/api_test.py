@@ -24,7 +24,7 @@ from superset import db
 from superset.constants import RouteMethod
 from superset.extensions import csrf
 from superset.security.api import RlsRuleSchema, UserRegistrationsRestAPI
-from superset.security.manager import SupersetSecurityManager
+from superset.security.manager import SupersetSecurityManager, SupersetUserApi
 
 
 @pytest.mark.parametrize(
@@ -253,3 +253,84 @@ def test_users_api_returns_audit_user_names(client: Any, full_api_access: None) 
         db.session.delete(created)
         db.session.delete(creator)
         db.session.commit()
+
+
+@pytest.fixture
+def counted_user() -> Any:
+    """A user whose ``login_count`` is 5, removed after the test."""
+    counted = User(
+        first_name="Count",
+        last_name="Er",
+        username="login_count_user",
+        email="login_count_user@example.org",
+        active=True,
+        login_count=5,
+    )
+    db.session.add(counted)
+    db.session.commit()
+    user_id = counted.id
+    try:
+        yield counted
+    finally:
+        db.session.rollback()
+        stored = db.session.get(User, user_id)
+        stored.changed_by_fk = None
+        stored.created_by_fk = None
+        db.session.flush()
+        db.session.delete(stored)
+        db.session.commit()
+
+
+@pytest.fixture
+def acting_user(mocker: Any, counted_user: User) -> User:
+    """Authenticate the request as ``counted_user`` (FAB reads ``current_user.id``)."""
+    mocker.patch.object(
+        SupersetSecurityManager,
+        "current_user",
+        new_callable=mocker.PropertyMock,
+        return_value=counted_user,
+    )
+    return counted_user
+
+
+def _stored_login_count(client: Any, user_id: int) -> int:
+    response = client.get(f"/api/v1/security/users/{user_id}")
+    assert response.status_code == 200
+    return response.json["result"]["login_count"]
+
+
+@pytest.mark.parametrize("value", [7, 0])
+def test_put_user_updates_login_count(
+    client: Any, full_api_access: None, acting_user: User, value: int
+) -> None:
+    response = client.put(
+        f"/api/v1/security/users/{acting_user.id}", json={"login_count": value}
+    )
+    assert response.status_code == 200
+    assert _stored_login_count(client, acting_user.id) == value
+
+
+def test_put_user_without_login_count_leaves_it_unchanged(
+    client: Any, full_api_access: None, acting_user: User
+) -> None:
+    response = client.put(
+        f"/api/v1/security/users/{acting_user.id}", json={"first_name": "New"}
+    )
+    assert response.status_code == 200
+    assert _stored_login_count(client, acting_user.id) == 5
+
+
+@pytest.mark.parametrize("value", [-1, 1.5, "abc", None])
+def test_put_user_rejects_invalid_login_count(
+    client: Any, full_api_access: None, counted_user: User, value: Any
+) -> None:
+    response = client.put(
+        f"/api/v1/security/users/{counted_user.id}", json={"login_count": value}
+    )
+    assert response.status_code == 400
+    assert _stored_login_count(client, counted_user.id) == 5
+
+
+def test_login_count_is_editable_but_not_settable_on_creation() -> None:
+    assert "login_count" in SupersetUserApi.edit_model_schema.fields
+    assert "login_count" not in SupersetUserApi.add_model_schema.fields
