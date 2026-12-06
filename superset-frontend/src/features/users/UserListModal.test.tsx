@@ -22,6 +22,7 @@ import {
   screen,
   fireEvent,
   waitFor,
+  within,
 } from 'spec/helpers/testing-library';
 import type { UserObject } from 'src/pages/UsersList/types';
 import { UserListAddModal, UserListEditModal } from './UserListModal';
@@ -182,7 +183,6 @@ test('edit mode shows the audit info as read-only text', () => {
 
   [
     ['Last login', '11/20/2026 9:15:30 AM'],
-    ['Login count', '12'],
     ['Fail login count', '3'],
     ['Created on', '01/05/2026 8:00:00 AM'],
     ['Created by', 'Ada Lovelace'],
@@ -193,7 +193,6 @@ test('edit mode shows the audit info as read-only text', () => {
     expect(screen.getByText(value)).toBeInTheDocument();
   });
   expect(screen.queryByDisplayValue('Ada Lovelace')).not.toBeInTheDocument();
-  expect(screen.queryByDisplayValue('12')).not.toBeInTheDocument();
 });
 
 test('audit info falls back for a user that never logged in and has no creator', () => {
@@ -215,10 +214,10 @@ test('audit info falls back for a user that never logged in and has no creator',
   expandAuditInfo();
 
   expect(screen.getAllByText('N/A')).toHaveLength(5);
-  expect(screen.getAllByText('0')).toHaveLength(2);
+  expect(screen.getAllByText('0')).toHaveLength(1);
 });
 
-test('audit fields stay out of the update payload', async () => {
+test('audit fields other than the login count stay out of the update payload', async () => {
   fetchMock.put(userEndpoint, { status: 200, body: {} });
   render(<UserListEditModal {...props} user={auditedUser} />);
   expandAuditInfo();
@@ -236,10 +235,75 @@ test('audit fields stay out of the update payload', async () => {
     'first_name',
     'groups',
     'last_name',
+    'login_count',
     'roles',
     'username',
   ]);
 });
+
+const loginCountInput = () =>
+  screen.getByRole('spinbutton', { name: 'Login count' });
+
+test('edit mode shows the login count as an input pre-filled with the stored value', () => {
+  render(<UserListEditModal {...props} user={auditedUser} />);
+
+  expect(loginCountInput()).toHaveValue('12');
+});
+
+test('add mode has no login count field', () => {
+  render(<UserListAddModal {...props} />);
+
+  expect(screen.queryByText('Login count')).not.toBeInTheDocument();
+});
+
+test('audit info no longer lists the login count', () => {
+  render(<UserListEditModal {...props} user={auditedUser} />);
+  expandAuditInfo();
+
+  const audit = within(screen.getByRole('table'));
+  expect(audit.queryByText('Login count')).not.toBeInTheDocument();
+  expect(audit.getByText('Last login')).toBeInTheDocument();
+  expect(audit.getByText('Fail login count')).toBeInTheDocument();
+});
+
+test('saving a changed login count sends it in the payload', async () => {
+  fetchMock.put(userEndpoint, { status: 200, body: {} });
+  render(<UserListEditModal {...props} user={auditedUser} />);
+
+  fireEvent.change(loginCountInput(), { target: { value: '0' } });
+  await waitFor(() => expect(saveButton()).toBeEnabled());
+  fireEvent.click(saveButton());
+
+  await waitFor(() => expect(props.onSave).toHaveBeenCalledTimes(1));
+  expect(lastPutPayload().login_count).toBe(0);
+});
+
+test('clearing the login count blocks saving', async () => {
+  render(<UserListEditModal {...props} user={auditedUser} />);
+
+  fireEvent.change(loginCountInput(), { target: { value: '' } });
+
+  await waitFor(() => expect(saveButton()).toBeDisabled());
+  fireEvent.click(saveButton());
+  expect(fetchMock.callHistory.calls(userEndpoint)).toHaveLength(0);
+});
+
+test.each(['-1', '1.5'])(
+  'the login count never saves a negative or fractional value (%s)',
+  async typed => {
+    fetchMock.put(userEndpoint, { status: 200, body: {} });
+    render(<UserListEditModal {...props} user={auditedUser} />);
+
+    fireEvent.change(loginCountInput(), { target: { value: typed } });
+    fireEvent.blur(loginCountInput());
+    await waitFor(() => expect(saveButton()).toBeEnabled());
+    fireEvent.click(saveButton());
+
+    await waitFor(() => expect(props.onSave).toHaveBeenCalledTimes(1));
+    const { login_count: saved } = lastPutPayload();
+    expect(Number.isInteger(saved) && saved >= 0).toBe(true);
+  },
+);
 
 test('add mode has no audit info', () => {
   render(<UserListAddModal {...props} />);
