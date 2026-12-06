@@ -220,7 +220,9 @@ function UserListModal({
               <FormItem
                 name="login_count"
                 label={t('Login count')}
-                rules={[{ required: true, message: t('Login count is required') }]}
+                rules={[
+                  { required: true, message: t('Login count is required') },
+                ]}
               >
                 <InputNumber name="login_count" min={0} precision={0} />
               </FormItem>

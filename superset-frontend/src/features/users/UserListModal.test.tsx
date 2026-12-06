@@ -318,7 +318,9 @@ test('the login count input does not keep a negative or decimal value', async ()
 
 test('a user without a login count opens with 0 and saves 0', async () => {
   fetchMock.put(userEndpoint, { status: 200, body: {} });
-  render(<UserListEditModal {...props} user={{ ...user, login_count: null }} />);
+  render(
+    <UserListEditModal {...props} user={{ ...user, login_count: null }} />,
+  );
 
   expect(loginCountInput()).toHaveValue('0');
   fireEvent.change(screen.getByPlaceholderText("Enter the user's last name"), {
