@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2023-04-07 19:45+0200\n"
 "Last-Translator: Holger Bruch <holger.bruch@wattbewerb.de>\n"
 "Language: de\n"
@@ -898,6 +898,12 @@ msgstr "... und %s andere"
 msgid "0 Selected"
 msgstr "0 ausgewählt"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr "jeden Kalendertag"
 
@@ -997,6 +1003,9 @@ msgstr "monatlich (1M)"
 
 msgid "1T"
 msgstr "minütlich (1T)"
+
+msgid "2 (smoother)"
+msgstr ""
 
 msgid "2 years"
 msgstr "2 Jahre"
@@ -1287,6 +1296,9 @@ msgstr ""
 "Standardwerte ändern müssen. Beispiel: {\"user_id\": \"int\"}. Überprüfen"
 " Sie die Pandas-Bibliothek von Python auf unterstützte Datentypen."
 
+msgid "A download reason is required"
+msgstr ""
+
 msgid ""
 "A filter value carrying a UTC offset is not mirrored: a transform is "
 "evaluated in the database's own time frame, so the mirrored predicate "
@@ -1471,6 +1483,9 @@ msgstr ""
 
 msgid "A readable URL for your dashboard"
 msgstr "Eine sprechende URL für Ihr Dashboard"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
 msgstr ""
@@ -2426,13 +2441,10 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"Diese Visualisierung, die auch als Box-Whisker-Plot bezeichnet wird, "
-"vergleicht die Verteilungen einer Metrik über mehrere Gruppen hinweg. Der"
-" Kasten in der Mitte stellt den Mittelwert, den Median und die inneren 2 "
-"Quartile dar. Die sogenannten „Whisker“ um jede Box visualisieren die "
-"Min-, Max-, Range- und äußeren 2 Quartile."
 
 msgid "Also overwrite all assets (charts, datasets and databases)"
 msgstr "Auch alle Assets (Diagramme, Datensätze und Datenbanken) überschreiben"
@@ -3621,8 +3633,17 @@ msgstr ""
 "                den Achsenbereich erweitert. Sie schränkt den Umfang der "
 "Daten nicht ein."
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "Boxplot"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -5850,6 +5871,9 @@ msgstr "Aktuelles Jahr"
 msgid "Currently rendered: %s"
 msgstr "Derzeit dargestellt: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr "Angepasst"
 
@@ -6348,6 +6372,13 @@ msgstr "Datenbanken"
 
 msgid "Dataset"
 msgstr "Datensatz"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, python-format
 msgid "Dataset %(table)s already exists"
@@ -7055,6 +7086,9 @@ msgstr "Übermittlungsmethode"
 msgid "Density"
 msgstr "Dichte"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 msgid "Dependencies"
 msgstr "Abhängigkeiten"
 
@@ -7357,6 +7391,9 @@ msgstr "Verteilen über"
 msgid "Distribution"
 msgstr "Verteilung"
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr "Trenner"
 
@@ -7402,6 +7439,9 @@ msgstr "Als Bild herunterladen"
 
 msgid "Download is on the way"
 msgstr "Der Download läuft"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "Als CSV herunterladen"
@@ -7473,6 +7513,11 @@ msgstr "Geteilten Linien für kleinere Ticks der y-Achse zeichnen"
 
 msgid "Draw split lines for the main value axis ticks."
 msgstr "Trennlinien für die Teilstriche der Hauptwertachse zeichnen."
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 msgid "Drill by"
 msgstr "Ins-Detail-Zoomen"
@@ -8556,6 +8601,13 @@ msgstr "Als PDF exportieren"
 
 msgid "Export cancelled"
 msgstr "Export abgebrochen"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "Dashboards exportieren?"
@@ -11237,6 +11289,9 @@ msgstr "Logarithmische y-Achse"
 msgid "Login count"
 msgstr "Anzahl Anmeldungen"
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr "Anmelden mit"
 
@@ -12045,6 +12100,13 @@ msgid "Multiplier"
 msgstr "Multiplikator"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 msgid ""
@@ -15765,14 +15827,23 @@ msgstr "Spalten durchsuchen..."
 msgid "Search editors"
 msgstr "Bearbeiter*innen suchen"
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr "Suche in Filtern"
 
 msgid "Search metrics by key or label"
 msgstr "Metriken nach Schlüssel oder Bezeichnung durchsuchen"
 
+msgid "Search rules"
+msgstr ""
+
 msgid "Search tags"
 msgstr "Schlagwörter durchsuchen"
+
+msgid "Search users"
+msgstr ""
 
 msgid "Search viewers"
 msgstr "Betrachter*innen suchen"
@@ -15783,6 +15854,18 @@ msgstr "Suche..."
 # pt, pt_BR, sl, zh]
 msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr "Durchsucht alle Textfelder: Name, Beschreibung, Datenbank und Schema"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 msgid "Second"
 msgstr "Sekunde"
@@ -16806,6 +16889,9 @@ msgstr ""
 
 msgid "Show info tooltip"
 msgstr "Info-Tooltip anzeigen"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "Beschriftung anzeigen"
@@ -18962,6 +19048,22 @@ msgid ""
 msgstr ""
 "Die Anzahl der angezeigten Zeilen ist durch Dropdownliste-Abfrage und "
 "-Limit auf %(rows)d beschränkt."
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 msgid "The number of seconds before expiring the cache"
 msgstr "Die Anzahl der Sekunden vor Ablauf des Caches"
@@ -22650,6 +22752,12 @@ msgstr "Ansichtsfenster"
 msgid "Views must be a list of objects"
 msgstr "Ansichten müssen eine Liste von Objekten sein"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 msgid "Virtual"
 msgstr "Virtuell"
 
@@ -23300,6 +23408,9 @@ msgstr "Welche Verwandten beim Überfahren mit der Maus hervorgehoben werden sol
 
 msgid "Whisker/outlier options"
 msgstr "Whisker/Ausreißer-Optionen"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 msgid "Why do I need to create a database?"
 msgstr "Warum muss ich eine Datenbank erstellen?"
@@ -24317,6 +24428,10 @@ msgstr[1] "kann nicht gelöscht werden, da noch %s Datensätze damit verknüpft 
 msgid "cannot be empty"
 msgstr "darf nicht leer sein"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -24488,6 +24603,14 @@ msgstr "deckGL"
 
 msgid "default"
 msgstr "Standard"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 msgid "descendant"
 msgstr "Nachkomme"
@@ -24822,6 +24945,10 @@ msgstr "mehr als {max} {name}"
 msgid "multi-value type icon"
 msgstr "Symbol für Mehrfachwerttyp"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr "Muss einen Wert haben"
 
@@ -24966,6 +25093,9 @@ msgstr "Abfrage"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [no refs]

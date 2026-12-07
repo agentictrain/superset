@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2026-11-23 15:45+0100\n"
 "Last-Translator: Francesco Castaldi <info@francescocastaldi.it>\n"
 "Language: it\n"
@@ -1003,6 +1003,12 @@ msgstr "... e %s altri"
 msgid "0 Selected"
 msgstr "0 Selezionato"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ro, ru, sk, sl, sr, sr_Latn, tr,
 # uk, zh, zh_TW]
@@ -1152,6 +1158,9 @@ msgstr "1M"
 # uk]
 msgid "1T"
 msgstr "1T"
+
+msgid "2 (smoother)"
+msgstr ""
 
 msgid "2 years"
 msgstr "2 anni"
@@ -1517,6 +1526,9 @@ msgstr ""
 "{\"user_id\":\"int\"}. Consultare la libreria Pandas di Python per i tipi"
 " di dati supportati."
 
+msgid "A download reason is required"
+msgstr ""
+
 msgid ""
 "A filter value carrying a UTC offset is not mirrored: a transform is "
 "evaluated in the database's own time frame, so the mirrored predicate "
@@ -1711,6 +1723,9 @@ msgstr ""
 
 msgid "A readable URL for your dashboard"
 msgstr "Una URL leggibile per la dashboard"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt, pt_BR, ro, ru, sk, sl, sr, sr_Latn,
@@ -2831,17 +2846,14 @@ msgstr "Alfabetico"
 msgid "Already at this version"
 msgstr "Già aggiornato a questa versione"
 
-# Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
-# de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ro, ru, sk, sl, sr, sr_Latn, tr,
-# uk, zh, zh_TW]
 msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"Nota anche come diagramma a scatola e baffi, questa visualizzazione mette"
-" a confronto le distribuzioni di una metrica correlata su più gruppi. "
 
 msgid "Also overwrite all assets (charts, datasets and databases)"
 msgstr "Sovrascrivi anche tutti gli asset (grafici, dataset e database)"
@@ -4270,8 +4282,17 @@ msgstr ""
 "funzionalità espanderà solo\n"
 "                l'intervallo dell'asse. Non ridurrà l'estensione dei dati."
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "Box Plot"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -6969,6 +6990,9 @@ msgstr "Anno corrente"
 msgid "Currently rendered: %s"
 msgstr "Attualmente renderizzato: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ro, ru, sk, sl, sr, sr_Latn, tr,
 # uk, zh, zh_TW]
@@ -7582,6 +7606,13 @@ msgstr "Databases"
 
 msgid "Dataset"
 msgstr "Dataset"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, python-format
 msgid "Dataset %(table)s already exists"
@@ -8368,6 +8399,9 @@ msgstr "Metodo di consegna"
 msgid "Density"
 msgstr "Densità"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 msgid "Dependencies"
 msgstr "Dipendenze"
 
@@ -8727,6 +8761,9 @@ msgstr "Distribuire attraverso"
 msgid "Distribution"
 msgstr "Distribuzione"
 
+msgid "Distribution style"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ro, ru, sk, sl, sr, sr_Latn, tr,
 # uk, zh, zh_TW]
@@ -8787,6 +8824,9 @@ msgstr "Scarica come Immagine"
 
 msgid "Download is on the way"
 msgstr "Scaricamento in corso"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "Scarica come CSV"
@@ -8882,6 +8922,11 @@ msgstr "Disegna linee di divisione per le tacche dell'asse Y minore"
 
 msgid "Draw split lines for the main value axis ticks."
 msgstr "Traccia linee divisorie per le tacche dell'asse principale dei valori."
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ro, ru, sk, sl, sr, sr_Latn, tr,
@@ -10183,6 +10228,13 @@ msgstr "Esporta come PDF"
 
 msgid "Export cancelled"
 msgstr "Esportazione annullata"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "Esportare le dashboard?"
@@ -13554,6 +13606,9 @@ msgstr "Asse Y logaritmico"
 msgid "Login count"
 msgstr "Conteggio Accessi"
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr "Accedi con"
 
@@ -14591,6 +14646,13 @@ msgid "Multiplier"
 msgstr "Moltiplicatore"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 msgid ""
@@ -19058,14 +19120,23 @@ msgstr "Cerca colonne..."
 msgid "Search editors"
 msgstr "Cerca editor"
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr "Cerca nei filtri"
 
 msgid "Search metrics by key or label"
 msgstr "Cerca metriche per chiave o etichetta"
 
+msgid "Search rules"
+msgstr ""
+
 msgid "Search tags"
 msgstr "Cerca tag"
+
+msgid "Search users"
+msgstr ""
 
 msgid "Search viewers"
 msgstr "Cerca visualizzatori"
@@ -19075,6 +19146,18 @@ msgstr "Cerca..."
 
 msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr "Cerca in tutti i campi di testo: Nome, Descrizione, Database e Schema"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
 # de, es, fa, fr, ja, ko, lv, mi, nl, pl, pt_BR, ro, ru, sk, sl, sr, sr_Latn,
@@ -20293,6 +20376,9 @@ msgstr ""
 # uk, zh, zh_TW]
 msgid "Show info tooltip"
 msgstr "Mostra la descrizione comando delle informazioni"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "Mostra etichette"
@@ -22845,6 +22931,22 @@ msgid ""
 msgstr ""
 "Il numero di righe visualizzate è limitato a %(rows)d dalla query e "
 "dall'elenco a discesa del limite."
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt, pt_BR, ro, ru, sk, sl, sr, sr_Latn,
@@ -27169,6 +27271,12 @@ msgstr "Visualizzazione"
 msgid "Views must be a list of objects"
 msgstr "Le viste devono essere un elenco di oggetti"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
 # de, es, fa, fr, ja, lv, mi, nl, pt_BR, ro, ru, sk, sl, sr, sr_Latn, tr, uk]
 msgid "Virtual"
@@ -28052,6 +28160,9 @@ msgstr "Quali parenti evidenziare al passaggio del mouse"
 # uk, zh, zh_TW]
 msgid "Whisker/outlier options"
 msgstr "Opzioni baffo/valore anomalo"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 msgid "Why do I need to create a database?"
 msgstr "Perchè occorre creare un database?"
@@ -29287,6 +29398,10 @@ msgstr[1] "non può essere eliminato perché %s dataset sono ancora collegati."
 msgid "cannot be empty"
 msgstr "non può essere vuoto"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -29521,6 +29636,14 @@ msgstr "deckGL"
 
 msgid "default"
 msgstr "predefinito"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
 # de, es, fa, fr, ja, lv, mi, nl, ro, ru, sk, sl, sr, sr_Latn, tr, uk, zh,
@@ -29973,6 +30096,10 @@ msgstr "più di {max} {name}"
 msgid "multi-value type icon"
 msgstr "icona tipo multivalore"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ar, ca, cs,
 # de, es, fa, fr, ja, lv, mi, nl, pt_BR, ro, ru, sk, sl, sr, sr_Latn, tr, uk,
 # zh, zh_TW]
@@ -30152,6 +30279,9 @@ msgstr "condividi query"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 msgid "query_context must be a JSON object"

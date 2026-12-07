@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Apache Superset 0.22.1\n"
 "Report-Msgid-Bugs-To: bestlong168@gmail.com\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2019-01-04 22:19+0800\n"
 "Last-Translator: Shao Yu-Lung <bestlong168@gmail.com>\n"
 "Language: zh_TW\n"
@@ -922,6 +922,12 @@ msgstr "... 及其他 %s 個"
 msgid "0 Selected"
 msgstr "0 個被選中"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr "1 個日曆日的頻率"
 
@@ -1051,6 +1057,9 @@ msgstr "1M"
 #, fuzzy
 msgid "1T"
 msgstr "1T"
+
+msgid "2 (smoother)"
+msgstr ""
 
 #, fuzzy
 msgid "2 years"
@@ -1367,6 +1376,9 @@ msgstr ""
 "如需變更預設值，請提供包含欄位名稱及其資料類型的字典。範例：{\"user_id\":\"int\"}。請查閱 Python 的 Pandas "
 "函式庫以了解支援的資料類型。"
 
+msgid "A download reason is required"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid ""
@@ -1552,6 +1564,9 @@ msgstr "極座標圖，圓形被分成等角度的楔形，每個楔形所代表
 
 msgid "A readable URL for your dashboard"
 msgstr "為看板生成一個可讀的 URL"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
 msgstr "對 [時間] 配置的引用，會將粒度考慮在内"
@@ -2620,10 +2635,10 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"也稱為框須圖，該可視化比較了一個相關指標在多個組中的分布。中間的框强調平均值、中值和内部 2 "
-"個四分位數。每個框週围的触須可視化了最小值、最大值、範圍和外部 2 個四分區。"
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de, it, zh]
 #, fuzzy
@@ -3937,8 +3952,17 @@ msgid ""
 "                the axis range. It won't narrow the data's extent."
 msgstr "Y 軸的邊界。當空時，邊界是根据數據的最小/最大值動態定義的。請注意，此功能只會擴展軸範圍。它不會縮小數據範圍。"
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "箱線圖"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -6506,6 +6530,9 @@ msgstr "貨幣"
 msgid "Currently rendered: %s"
 msgstr "當前渲染為：%s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr "自定義"
 
@@ -7107,6 +7134,13 @@ msgstr "資料庫"
 
 msgid "Dataset"
 msgstr "數據集"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, fuzzy, python-format
 msgid "Dataset %(table)s already exists"
@@ -7833,6 +7867,9 @@ msgstr "發送方式"
 msgid "Density"
 msgstr "密度"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid "Dependencies"
@@ -8172,6 +8209,9 @@ msgstr "基於某列進行分布"
 msgid "Distribution"
 msgstr "分布"
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr "分隔"
 
@@ -8230,6 +8270,9 @@ msgstr "下载為圖片"
 #, fuzzy
 msgid "Download is on the way"
 msgstr "下載即將開始"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "下载為 CSV"
@@ -8305,6 +8348,11 @@ msgstr "繪制次要 Y 軸刻度的分割線"
 #, fuzzy
 msgid "Draw split lines for the main value axis ticks."
 msgstr "為主數值軸刻度繪製分隔線。"
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 msgid "Drill by"
 msgstr "鑽取："
@@ -9558,6 +9606,13 @@ msgstr "匯出為 PDF"
 #, fuzzy
 msgid "Export cancelled"
 msgstr "報告失敗"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "導出看板?"
@@ -12766,6 +12821,9 @@ msgstr "對數軸"
 msgid "Login count"
 msgstr "計數"
 
+msgid "Login count is required"
+msgstr ""
+
 #, fuzzy
 msgid "Login with"
 msgstr "登入方式"
@@ -13732,6 +13790,13 @@ msgid "Multiplier"
 msgstr "倍數"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: de, it, ja,
@@ -17990,6 +18055,9 @@ msgstr "使用列"
 msgid "Search editors"
 msgstr "搜尋編輯者"
 
+msgid "Search groups"
+msgstr ""
+
 #, fuzzy
 msgid "Search in filters"
 msgstr "搜索 / 過濾"
@@ -17998,9 +18066,15 @@ msgstr "搜索 / 過濾"
 msgid "Search metrics by key or label"
 msgstr "搜索指標和列"
 
+msgid "Search rules"
+msgstr ""
+
 #, fuzzy
 msgid "Search tags"
 msgstr "選擇標籤"
+
+msgid "Search users"
+msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: ca, cs, de,
 # es, fa, fi, fr, it, ja, lv, mi, nl, pl, pt_BR, ro, ru, sk, sl, sr, sr_Latn,
@@ -18017,6 +18091,18 @@ msgstr "搜索..."
 #, fuzzy
 msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr "搜尋所有文字欄位：名稱、描述、資料庫與結構描述"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 msgid "Second"
 msgstr "秒"
@@ -19200,6 +19286,9 @@ msgstr "顯示數據的層次關係與表示的值。按面積劃分顯示其占
 
 msgid "Show info tooltip"
 msgstr "顯示訊息提示"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "顯示標籤"
@@ -21558,6 +21647,22 @@ msgid ""
 "The number of rows displayed is limited to %(rows)d by the query and "
 "limit dropdown."
 msgstr "顯示的行數由查詢和【行限制】下拉菜單共同限制為 %(rows)d 行。"
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 msgid "The number of seconds before expiring the cache"
 msgstr "終止缓存前的時間（秒）"
@@ -25456,6 +25561,12 @@ msgstr "視口"
 msgid "Views must be a list of objects"
 msgstr "檢視必須是物件清單"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 #, fuzzy
 msgid "Virtual"
 msgstr "虛擬"
@@ -26077,6 +26188,9 @@ msgstr "在懸停時突出顯示哪些關係"
 
 msgid "Whisker/outlier options"
 msgstr "異常值/離群值選項"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 #, fuzzy
 msgid "Why do I need to create a database?"
@@ -27209,6 +27323,10 @@ msgstr[0] "無法刪除，因為仍有 %s 個資料集與其關聯。"
 msgid "cannot be empty"
 msgstr "不能為空"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -27427,6 +27545,14 @@ msgstr "deckGL"
 #, fuzzy
 msgid "default"
 msgstr "預設"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 msgid "descendant"
 msgstr "降序"
@@ -27847,6 +27973,10 @@ msgstr "大於 {max} {name}"
 msgid "multi-value type icon"
 msgstr "多值類型圖示"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr "必填"
 
@@ -28022,6 +28152,9 @@ msgstr "查詢"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [no refs]

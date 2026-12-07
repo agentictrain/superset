@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Superset VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2026-03-27 14:01+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: lv\n"
@@ -1016,6 +1016,12 @@ msgstr "... un vēl %s citi"
 msgid "0 Selected"
 msgstr "0 izvēlēts"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr "1 kalendārās dienas biežums"
 
@@ -1115,6 +1121,9 @@ msgstr "1M"
 
 msgid "1T"
 msgstr "1T"
+
+msgid "2 (smoother)"
+msgstr ""
 
 msgid "2 years"
 msgstr "2 gadi"
@@ -1418,6 +1427,9 @@ msgstr ""
 " noklusējuma vērtības. Piemērs: {\"user_id\":\"int\"}. Atbalstītos datu "
 "tipus skatiet Python Pandas bibliotēkā."
 
+msgid "A download reason is required"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid ""
@@ -1619,6 +1631,9 @@ msgstr ""
 
 msgid "A readable URL for your dashboard"
 msgstr "Lasāms URL jūsu infopanelim"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
 msgstr "Atsauce uz [Laika] konfigurāciju, ņemot vērā granularitāti"
@@ -2648,12 +2663,10 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"Pazīstama arī kā kastīšu diagramma ar ūsām, šī vizualizācija salīdzina "
-"saistītas metrikas sadalījumus vairākās grupās. Kaste vidū uzsver vidējo "
-"vērtību, mediānu un iekšējās 2 kvartiles. Ūsas ap katru kasti vizualizē "
-"minimumu, maksimumu, diapazonu un ārējās 2 kvartiles."
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de, it, zh]
 #, fuzzy
@@ -3889,8 +3902,17 @@ msgstr ""
 "vērā, ka šī funkcija tikai paplašina\n"
 "                ass diapazonu. Tā nesamazina datu apjomu."
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "Kastīšu diagramma"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -6297,6 +6319,9 @@ msgstr "Šis gads"
 msgid "Currently rendered: %s"
 msgstr "Pašlaik attēlots: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr "Pielāgots"
 
@@ -6826,6 +6851,13 @@ msgstr "Datubāzes"
 
 msgid "Dataset"
 msgstr "Datu kopa"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, python-format
 msgid "Dataset %(table)s already exists"
@@ -7582,6 +7614,9 @@ msgstr "Piegādes metode"
 msgid "Density"
 msgstr "Blīvums"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid "Dependencies"
@@ -7904,6 +7939,9 @@ msgstr "Sadalīt pa"
 msgid "Distribution"
 msgstr "Sadalījums"
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr "Atdalītājs"
 
@@ -7954,6 +7992,9 @@ msgstr "Lejupielādēt kā attēlu"
 
 msgid "Download is on the way"
 msgstr "Lejupielāde tiek sagatavota"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "Lejupielādēt CSV"
@@ -8030,6 +8071,11 @@ msgstr "Zīmēt dalījuma līnijas mazākajām y-ass atzīmēm"
 #, fuzzy
 msgid "Draw split lines for the main value axis ticks."
 msgstr "Zīmēt dalījuma līnijas galvenās vērtību ass iedaļām."
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 msgid "Drill by"
 msgstr "Iedziļināties pēc"
@@ -9171,6 +9217,13 @@ msgstr "Eksportēt kā PDF"
 
 msgid "Export cancelled"
 msgstr "Eksports atcelts"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "Eksportēt informācijas paneļus?"
@@ -12099,6 +12152,9 @@ msgstr "Logaritmiskā y-ass"
 msgid "Login count"
 msgstr "Pieteikšanās reižu skaits"
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr "Pieteikties ar"
 
@@ -13003,6 +13059,13 @@ msgid "Multiplier"
 msgstr "Reizinātājs"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: de, sr,
@@ -17045,6 +17108,9 @@ msgstr "Meklēt kolonnas..."
 msgid "Search editors"
 msgstr "Meklēt redaktorus"
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr "Meklēt filtros"
 
@@ -17052,8 +17118,14 @@ msgstr "Meklēt filtros"
 msgid "Search metrics by key or label"
 msgstr "Meklēt metriku un kolonnas"
 
+msgid "Search rules"
+msgstr ""
+
 msgid "Search tags"
 msgstr "Meklēt birkas"
+
+msgid "Search users"
+msgstr ""
 
 msgid "Search viewers"
 msgstr "Meklēt skatītājus"
@@ -17066,6 +17138,18 @@ msgstr "Meklēt..."
 #, fuzzy
 msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr "Meklē visos teksta laukos: nosaukums, apraksts, datubāze un shēma"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 msgid "Second"
 msgstr "Sekunde"
@@ -18176,6 +18260,9 @@ msgstr ""
 
 msgid "Show info tooltip"
 msgstr "Rādīt informācijas padomu"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "Rādīt apzīmējumu"
@@ -20456,6 +20543,22 @@ msgid ""
 msgstr ""
 "Attēloto rindu skaits ir ierobežots līdz %(rows)d ar vaicājumu un "
 "ierobežojuma nolaižamo sarakstu."
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 msgid "The number of seconds before expiring the cache"
 msgstr "Sekunžu skaits līdz kešatmiņas derīguma termiņa beigām"
@@ -24334,6 +24437,12 @@ msgstr "Skatījuma lauks"
 msgid "Views must be a list of objects"
 msgstr "Skatiem jābūt objektu sarakstam"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 msgid "Virtual"
 msgstr "Virtuāls"
 
@@ -24979,6 +25088,9 @@ msgstr "Kurus radiniekus izcelt, uzvirzot kursoru"
 
 msgid "Whisker/outlier options"
 msgstr "Ūsu/izlecēju opcijas"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 msgid "Why do I need to create a database?"
 msgstr "Kapēc man vajag izveidot datubāzi?"
@@ -26086,6 +26198,10 @@ msgstr[2] "nevar dzēst, jo tam joprojām ir pievienotas %s datu kopas."
 msgid "cannot be empty"
 msgstr "nevar būt tukšs"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -26264,6 +26380,14 @@ msgstr "deckGL"
 
 msgid "default"
 msgstr "noklusējums"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 msgid "descendant"
 msgstr "pēctecis"
@@ -26634,6 +26758,10 @@ msgstr "vairāk par {max} {name}"
 msgid "multi-value type icon"
 msgstr "daudzvērtību tipa ikona"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr "jābūt ar vērtību"
 
@@ -26793,6 +26921,9 @@ msgstr "vaicājums"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [no refs]

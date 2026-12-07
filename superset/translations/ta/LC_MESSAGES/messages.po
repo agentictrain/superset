@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2026-03-31 02:00-0700\n"
 "Last-Translator: Maazin Ahamed\n"
 "Language: ta\n"
@@ -990,6 +990,12 @@ msgstr "... மற்றும் %s மற்றவை"
 msgid "0 Selected"
 msgstr "0 தேர்ந்தெடுக்கப்பட்டது"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr "1 காலண்டர் நாள் அதிர்வெண்"
 
@@ -1089,6 +1095,9 @@ msgstr "1M"
 
 msgid "1T"
 msgstr "1T"
+
+msgid "2 (smoother)"
+msgstr ""
 
 msgid "2 years"
 msgstr "2 வருடங்கள்"
@@ -1400,6 +1409,9 @@ msgstr ""
 "{\"user_id\":\"int\"}. ஆதரிக்கப்படும் தரவு வகைகளுக்கு Python-இன் Pandas "
 "லைப்ரரியைச் சரிபார்க்கவும்."
 
+msgid "A download reason is required"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid ""
@@ -1609,6 +1621,9 @@ msgstr ""
 
 msgid "A readable URL for your dashboard"
 msgstr "உங்கள் டேஷ்போர்டிற்கான வாசிக்கக்கூடிய URL"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
 msgstr ""
@@ -2654,13 +2669,10 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"பாக்ஸ் மற்றும் விஸ்கர் பிளாட் (box and whisker plot) என்றும் "
-"அழைக்கப்படும் இது, பல குழுக்களுக்கு இடையேயான தரவுப் பரவலை ஒப்பிடுகிறது. "
-"நடுவிலுள்ள பெட்டி சராசரி மற்றும் இடைநிலை மதிப்புகளைக் குறிக்கிறது. "
-"பெட்டியைச் சுற்றியுள்ள கோடுகள் (whiskers) குறைந்தபட்ச, அதிகபட்ச மற்றும் "
-"வரம்பு மதிப்புகளைக் காட்சிப்படுத்துகின்றன."
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de, it, zh]
 #, fuzzy
@@ -3911,8 +3923,17 @@ msgstr ""
 "இரண்டாம் நிலை Y-அச்சிற்கான எல்லைகள். இது தனித்தனி Y-அச்சு எல்லைகள் "
 "இயக்கப்பட்டால் மட்டுமே வேலை செய்யும்."
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "பாக்ஸ் பிளாட் (Box Plot)"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -6357,6 +6378,9 @@ msgstr "இந்த ஆண்டு"
 msgid "Currently rendered: %s"
 msgstr "தற்போது காட்டப்படுவது: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr "தனிப்பயன்"
 
@@ -6884,6 +6908,13 @@ msgstr "தரவுத்தளங்கள்"
 
 msgid "Dataset"
 msgstr "தரவுத்தொகுப்பு"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, python-format
 msgid "Dataset %(table)s already exists"
@@ -7626,6 +7657,9 @@ msgstr "விநியோக முறை"
 msgid "Density"
 msgstr "அடர்த்தி (Density)"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid "Dependencies"
@@ -7950,6 +7984,9 @@ msgstr "இதன் வழியே விநியோகி (Distribute across
 msgid "Distribution"
 msgstr "பரவல் (Distribution)"
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr "பிரிப்பான் (Divider)"
 
@@ -8002,6 +8039,9 @@ msgstr "படமாகப் பதிவிறக்கு"
 
 msgid "Download is on the way"
 msgstr "பதிவிறக்கம் தயாராகி வருகிறது"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "CSV ஆகப் பதிவிறக்கு"
@@ -8081,6 +8121,11 @@ msgstr "சிறிய y-அச்சு அடையாளங்களுக�
 #, fuzzy
 msgid "Draw split lines for the main value axis ticks."
 msgstr "முதன்மை மதிப்பு அச்சின் குறியீடுகளுக்கு பிரிப்புக் கோடுகளை வரை."
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 msgid "Drill by"
 msgstr "டிரில் பை (Drill by)"
@@ -9230,6 +9275,13 @@ msgstr "PDF ஆக ஏற்றுமதி செய்"
 
 msgid "Export cancelled"
 msgstr "ஏற்றுமதி ரத்து செய்யப்பட்டது"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "டேஷ்போர்டுகளை ஏற்றுமதி செய்யவா?"
@@ -12132,6 +12184,9 @@ msgstr "மடக்கை y-அச்சு"
 msgid "Login count"
 msgstr "உள்நுழைவு எண்ணிக்கை"
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr "இதன் மூலம் உள்நுழையவும்"
 
@@ -13037,6 +13092,13 @@ msgid "Multiplier"
 msgstr "பெருக்கி (Multiplier)"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de, fr, it,
@@ -17049,6 +17111,9 @@ msgstr "நெடுவரிசைகளைத் தேடு..."
 msgid "Search editors"
 msgstr "உரிமையாளர்களைத் தேடு"
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr "வடிகட்டிகளில் தேடு"
 
@@ -17056,8 +17121,14 @@ msgstr "வடிகட்டிகளில் தேடு"
 msgid "Search metrics by key or label"
 msgstr "அளவீடுகள் & நெடுவரிசைகளைத் தேடு"
 
+msgid "Search rules"
+msgstr ""
+
 msgid "Search tags"
 msgstr "குறிச்சொற்களைத் (tags) தேடு"
+
+msgid "Search users"
+msgstr ""
 
 #, fuzzy
 msgid "Search viewers"
@@ -17073,6 +17144,18 @@ msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr ""
 "அனைத்து உரைப் புலங்களிலும் தேடுகிறது: பெயர், விளக்கம், தரவுத்தளம் மற்றும்"
 " ஸ்கீமா"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 msgid "Second"
 msgstr "வினாடி"
@@ -18154,6 +18237,9 @@ msgstr "தரவுகளின் படிநிலை உறவுகளை�
 
 msgid "Show info tooltip"
 msgstr "தகவல் டூல்டிப்பைக் காண்பி"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "லேபிளைக் காண்பி"
@@ -20398,6 +20484,22 @@ msgid ""
 msgstr ""
 "வினவல் மற்றும் வரம்பு பட்டியலால் வரிசைகளின் எண்ணிக்கை %(rows)d ஆக "
 "வரையறுக்கப்பட்டுள்ளது."
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 msgid "The number of seconds before expiring the cache"
 msgstr "கேச் காலாவதியாவதற்கு முந்தைய விநாடிகளின் எண்ணிக்கை"
@@ -24236,6 +24338,12 @@ msgstr "வ்யூ-போர்ட் (Viewport)"
 msgid "Views must be a list of objects"
 msgstr "காட்சிகள் பொருள்களின் பட்டியலாக இருக்க வேண்டும்"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 msgid "Virtual"
 msgstr "மெய்நிகர் (Virtual)"
 
@@ -24876,6 +24984,9 @@ msgstr "சுட்டியை நகர்த்தும்போது எ�
 
 msgid "Whisker/outlier options"
 msgstr "விஸ்கர்/அவுட்லையர் விருப்பங்கள்"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 msgid "Why do I need to create a database?"
 msgstr "நான் ஏன் ஒரு தரவுத்தளத்தை உருவாக்க வேண்டும்?"
@@ -25981,6 +26092,10 @@ msgstr[1] "%s தரவுத்தொகுப்புகள் இன்ன�
 msgid "cannot be empty"
 msgstr "காலியாக இருக்க முடியாது"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -26160,6 +26275,14 @@ msgstr "deckGL"
 
 msgid "default"
 msgstr "இயல்புநிலை"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 msgid "descendant"
 msgstr "வழித்தோன்றல்"
@@ -26532,6 +26655,10 @@ msgstr "{max} {name} ஐ விட அதிகமானது"
 msgid "multi-value type icon"
 msgstr "பல-மதிப்பு வகை சின்னம்"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr "ஒரு மதிப்பைக் கொண்டிருக்க வேண்டும்"
 
@@ -26689,6 +26816,9 @@ msgstr "வினவல்"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [no refs]

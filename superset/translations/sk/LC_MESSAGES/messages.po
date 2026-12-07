@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2026-05-18 15:42+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sk\n"
@@ -1005,6 +1005,12 @@ msgstr "... a %s dalších"
 msgid "0 Selected"
 msgstr "0 vybraté"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr "frekvencia 1 kalendárny deň"
 
@@ -1104,6 +1110,9 @@ msgstr "1M"
 
 msgid "1T"
 msgstr "1T"
+
+msgid "2 (smoother)"
+msgstr ""
 
 msgid "2 years"
 msgstr "2 roky"
@@ -1407,6 +1416,9 @@ msgstr ""
 " predvolené hodnoty. Príklad: {\"user_id\":\"int\"}. Podporované dátové "
 "typy nájdete v knižnici Pandas v Pythone."
 
+msgid "A download reason is required"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid ""
@@ -1603,6 +1615,9 @@ msgstr ""
 
 msgid "A readable URL for your dashboard"
 msgstr "Čitelná URL adresa pre vaši nástenku"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
 msgstr "Odkaz na konfiguráciu [Čas] s ohledem na granularitu"
@@ -2645,12 +2660,10 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"Táto vizualizácia, tiež známa ako krabicový graf, porovnáva distribúcie "
-"súvisiacej metriky naprieč niekoľkými skupinami. Krabica uprostred "
-"zdôrazňuje priemer, medián a vnútorné 2 kvartily. Fúzy okolo každej "
-"krabice vizualizujú minimum, maximum, rozsah a vonkajšie 2 kvartily."
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de, it, zh]
 #, fuzzy
@@ -3908,8 +3921,17 @@ msgstr ""
 "iba rozšíri\n"
 "                rozsah osi. Nezúži rozsah dát."
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "Krabicový graf"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -6381,6 +6403,9 @@ msgstr "Aktuálny rok"
 msgid "Currently rendered: %s"
 msgstr "Aktuálne vykresleno: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr "Vlastný"
 
@@ -6913,6 +6938,13 @@ msgstr "Databáza"
 
 msgid "Dataset"
 msgstr "Sada dat"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, python-format
 msgid "Dataset %(table)s already exists"
@@ -7715,6 +7747,9 @@ msgstr "Metoda doručenie"
 msgid "Density"
 msgstr "Hustota"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid "Dependencies"
@@ -8065,6 +8100,9 @@ msgstr "Rozdelit naprieč"
 msgid "Distribution"
 msgstr "Distribúcia"
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr "Oddelovač"
 
@@ -8119,6 +8157,9 @@ msgstr "Stiahnuť ako obrázek"
 
 msgid "Download is on the way"
 msgstr "Stahovanie prebieha"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "Stiahnuť do CSV"
@@ -8212,6 +8253,11 @@ msgstr "Vykreslit delicí čáry pre vedlejší značky osy Y"
 #, fuzzy
 msgid "Draw split lines for the main value axis ticks."
 msgstr "Vykresliť deliace čiary pre hlavné značky hodnotovej osi."
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 msgid "Drill by"
 msgstr "Procházet podle"
@@ -9479,6 +9525,13 @@ msgstr "Exportovať ako PDF"
 #, fuzzy
 msgid "Export cancelled"
 msgstr "Export zrušen"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "Exportovať nástenky?"
@@ -12665,6 +12718,9 @@ msgstr "Logaritmická osa Y"
 msgid "Login count"
 msgstr "Počet prihlásenie"
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr "Prihlásiť sa pomocí"
 
@@ -13654,6 +13710,13 @@ msgid "Multiplier"
 msgstr "Násobitel"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: de, sr,
@@ -18051,6 +18114,9 @@ msgstr "Hľadať stĺpce..."
 msgid "Search editors"
 msgstr "Hľadať editorov"
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr "Hľadať ve filtrech"
 
@@ -18058,9 +18124,15 @@ msgstr "Hľadať ve filtrech"
 msgid "Search metrics by key or label"
 msgstr "Hľadať metriky a stĺpce"
 
+msgid "Search rules"
+msgstr ""
+
 #, fuzzy
 msgid "Search tags"
 msgstr "Hľadať štítky"
+
+msgid "Search users"
+msgstr ""
 
 msgid "Search viewers"
 msgstr "Hľadať zobrazujúcich"
@@ -18073,6 +18145,18 @@ msgstr "Hľadať..."
 #, fuzzy
 msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr "Prehľadáva všetky textové polia: názov, popis, databázu a schému"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 msgid "Second"
 msgstr "Sekunda"
@@ -19248,6 +19332,9 @@ msgstr ""
 
 msgid "Show info tooltip"
 msgstr "Zobraziť informační nápovedu"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "Zobraziť popisek"
@@ -21750,6 +21837,22 @@ msgid ""
 msgstr ""
 "Počet zobrazených riadkov je omezen na %(rows)d dotazem a rozevíracím "
 "zoznamem limitu."
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 msgid "The number of seconds before expiring the cache"
 msgstr "Počet sekund pred vypršením mezipameti"
@@ -25839,6 +25942,12 @@ msgstr "Zobrazovací oblasť"
 msgid "Views must be a list of objects"
 msgstr "Zobrazenia musia byť zoznamom objektov"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 msgid "Virtual"
 msgstr "Virtuální"
 
@@ -26577,6 +26686,9 @@ msgstr "Ktoré súvisiace prvky zvýrazniť pri nabehnutí myšou"
 #, fuzzy
 msgid "Whisker/outlier options"
 msgstr "Možnosti fúzov/odľahlých hodnôt"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 #, fuzzy
 msgid "Why do I need to create a database?"
@@ -27733,6 +27845,10 @@ msgstr[2] "nemožno odstrániť, pretože je k nemu stále pripojených %s datas
 msgid "cannot be empty"
 msgstr "nesmí být prázdne"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -27916,6 +28032,14 @@ msgstr "deckGL"
 
 msgid "default"
 msgstr "predvolený"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 msgid "descendant"
 msgstr "potomek"
@@ -28352,6 +28476,10 @@ msgstr "viac než {max} {name}"
 msgid "multi-value type icon"
 msgstr "ikona typu s viacerými hodnotami"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr "musí mít hodnotu"
 
@@ -28513,6 +28641,9 @@ msgstr "dotaz"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [no refs]

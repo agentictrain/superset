@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2016-05-02 08:49-0700\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -788,6 +788,12 @@ msgstr ""
 msgid "0 Selected"
 msgstr ""
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr ""
 
@@ -886,6 +892,9 @@ msgid "1M"
 msgstr ""
 
 msgid "1T"
+msgstr ""
+
+msgid "2 (smoother)"
 msgstr ""
 
 msgid "2 years"
@@ -1134,6 +1143,9 @@ msgid ""
 "library for supported data types."
 msgstr ""
 
+msgid "A download reason is required"
+msgstr ""
+
 msgid ""
 "A filter value carrying a UTC offset is not mirrored: a transform is "
 "evaluated in the database's own time frame, so the mirrored predicate "
@@ -1264,6 +1276,9 @@ msgid ""
 msgstr ""
 
 msgid "A readable URL for your dashboard"
+msgstr ""
+
+msgid "A reason is required to download data."
 msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
@@ -2118,7 +2133,9 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
 
 msgid "Also overwrite all assets (charts, datasets and databases)"
@@ -3176,7 +3193,16 @@ msgid ""
 "                the axis range. It won't narrow the data's extent."
 msgstr ""
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
+msgstr ""
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
 msgstr ""
 
 msgid "Break"
@@ -5207,6 +5233,9 @@ msgstr ""
 msgid "Currently rendered: %s"
 msgstr ""
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr ""
 
@@ -5660,6 +5689,13 @@ msgid "Databases"
 msgstr ""
 
 msgid "Dataset"
+msgstr ""
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
 msgstr ""
 
 #, python-format
@@ -6287,6 +6323,9 @@ msgstr ""
 msgid "Density"
 msgstr ""
 
+msgid "Density requires numeric values"
+msgstr ""
+
 msgid "Dependencies"
 msgstr ""
 
@@ -6547,6 +6586,9 @@ msgstr ""
 msgid "Distribution"
 msgstr ""
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr ""
 
@@ -6589,6 +6631,9 @@ msgid "Download as Image"
 msgstr ""
 
 msgid "Download is on the way"
+msgstr ""
+
+msgid "Download reason"
 msgstr ""
 
 msgid "Download to CSV"
@@ -6653,6 +6698,11 @@ msgid "Draw split lines for minor y-axis ticks"
 msgstr ""
 
 msgid "Draw split lines for the main value axis ticks."
+msgstr ""
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
 msgstr ""
 
 msgid "Drill by"
@@ -7656,6 +7706,13 @@ msgid "Export as PDF"
 msgstr ""
 
 msgid "Export cancelled"
+msgstr ""
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
 msgstr ""
 
 msgid "Export dashboards?"
@@ -10125,6 +10182,9 @@ msgstr ""
 msgid "Login count"
 msgstr ""
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr ""
 
@@ -10877,6 +10937,13 @@ msgid "Multiplier"
 msgstr ""
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 msgid ""
@@ -14256,13 +14323,22 @@ msgstr ""
 msgid "Search editors"
 msgstr ""
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr ""
 
 msgid "Search metrics by key or label"
 msgstr ""
 
+msgid "Search rules"
+msgstr ""
+
 msgid "Search tags"
+msgstr ""
+
+msgid "Search users"
 msgstr ""
 
 msgid "Search viewers"
@@ -14272,6 +14348,18 @@ msgid "Search..."
 msgstr ""
 
 msgid "Searches all text fields: Name, Description, Database & Schema"
+msgstr ""
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
 msgstr ""
 
 msgid "Second"
@@ -15179,6 +15267,9 @@ msgid ""
 msgstr ""
 
 msgid "Show info tooltip"
+msgstr ""
+
+msgid "Show inner box"
 msgstr ""
 
 msgid "Show label"
@@ -17023,6 +17114,22 @@ msgstr ""
 msgid ""
 "The number of rows displayed is limited to %(rows)d by the query and "
 "limit dropdown."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
 msgstr ""
 
 msgid "The number of seconds before expiring the cache"
@@ -20050,6 +20157,12 @@ msgstr ""
 msgid "Views must be a list of objects"
 msgstr ""
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 msgid "Virtual"
 msgstr ""
 
@@ -20573,6 +20686,9 @@ msgid "Which relatives to highlight on hover"
 msgstr ""
 
 msgid "Whisker/outlier options"
+msgstr ""
+
+msgid "Why are you downloading this data?"
 msgstr ""
 
 msgid "Why do I need to create a database?"
@@ -21462,6 +21578,10 @@ msgstr[1] ""
 msgid "cannot be empty"
 msgstr ""
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -21633,6 +21753,14 @@ msgid "deckGL"
 msgstr ""
 
 msgid "default"
+msgstr ""
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
 msgstr ""
 
 msgid "descendant"
@@ -21958,6 +22086,10 @@ msgstr ""
 msgid "multi-value type icon"
 msgstr ""
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr ""
 
@@ -22095,6 +22227,9 @@ msgstr ""
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 msgid "query_context must be a JSON object"

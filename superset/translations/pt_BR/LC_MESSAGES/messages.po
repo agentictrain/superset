@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2023-05-22 08:04-0400\n"
 "Last-Translator: \n"
 "Language: pt_BR\n"
@@ -959,6 +959,12 @@ msgstr "... e %s outros"
 msgid "0 Selected"
 msgstr "0 selecionado"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr "1 dia de calendário de frequência"
 
@@ -1062,6 +1068,9 @@ msgstr "1M"
 
 msgid "1T"
 msgstr "1T"
+
+msgid "2 (smoother)"
+msgstr ""
 
 msgid "2 years"
 msgstr "2 anos"
@@ -1378,6 +1387,9 @@ msgstr ""
 "precisar alterar os padrões. Exemplo: {\"user_id\":\"int\"}. Verifique a "
 "biblioteca Pandas do Python para tipos de dados suportados."
 
+msgid "A download reason is required"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid ""
@@ -1594,6 +1606,9 @@ msgstr ""
 
 msgid "A readable URL for your dashboard"
 msgstr "Uma URL legível para seu painel"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
 msgstr "Uma referência para a configuração [Time] , tomando granularidade em conta"
@@ -2662,13 +2677,10 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"Também conhecida como gráfico de caixa e bigode, esta visualização "
-"compara as distribuições de uma métrica relacionada em vários grupos. A "
-"caixa no meio enfatiza a média, a mediana e os dois quartis internos. Os "
-"bigodes em torno de cada caixa visualizam o mínimo, o máximo, o intervalo"
-" e os dois quartis externos."
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de, it, zh]
 #, fuzzy
@@ -3989,8 +4001,17 @@ msgstr ""
 "recurso só será expandido\n"
 "                faixa do eixo. Isso não restringirá a extensão dos dados."
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "Gráfico de caixa"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -6561,6 +6582,9 @@ msgstr "Ano atual"
 msgid "Currently rendered: %s"
 msgstr "Atualmente renderizado: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr "Personalizado"
 
@@ -7160,6 +7184,13 @@ msgstr "Banco de dados"
 
 msgid "Dataset"
 msgstr "Conjunto de dados"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, fuzzy, python-format
 msgid "Dataset %(table)s already exists"
@@ -7930,6 +7961,9 @@ msgstr "Método de entrega"
 msgid "Density"
 msgstr "Densidade"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid "Dependencies"
@@ -8281,6 +8315,9 @@ msgstr "Distribuir em"
 msgid "Distribution"
 msgstr "Distribuição"
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr "Divisor"
 
@@ -8339,6 +8376,9 @@ msgstr "Baixar como imagem"
 #, fuzzy
 msgid "Download is on the way"
 msgstr "O download está a caminho"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "Baixar para CSV"
@@ -8423,6 +8463,11 @@ msgstr "Desenhar linhas de divisão para os ticks menores do eixo y"
 #, fuzzy
 msgid "Draw split lines for the main value axis ticks."
 msgstr "Desenhar linhas divisórias para as marcações do eixo de valores principal."
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 msgid "Drill by"
 msgstr "Detalhar por (Drill by)"
@@ -9633,6 +9678,13 @@ msgstr "Exportar como PDF"
 #, fuzzy
 msgid "Export cancelled"
 msgstr "Exportação cancelada"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "Exportar paineis?"
@@ -12833,6 +12885,9 @@ msgstr "Eixo y logarítmico"
 msgid "Login count"
 msgstr "Contagem de logins"
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr "Fazer login com"
 
@@ -13770,6 +13825,13 @@ msgid "Multiplier"
 msgstr "Multiplicador"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: de, sr,
@@ -18026,6 +18088,9 @@ msgstr "Colunas de pesquisa..."
 msgid "Search editors"
 msgstr "Pesquisar editores"
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr "Pesquisar em filtros"
 
@@ -18033,9 +18098,15 @@ msgstr "Pesquisar em filtros"
 msgid "Search metrics by key or label"
 msgstr "Pesquise métricas por chave ou rótulo"
 
+msgid "Search rules"
+msgstr ""
+
 #, fuzzy
 msgid "Search tags"
 msgstr "Tags de pesquisa"
+
+msgid "Search users"
+msgstr ""
 
 msgid "Search viewers"
 msgstr "Pesquisar visualizadores"
@@ -18047,6 +18118,18 @@ msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr ""
 "Pesquisa todos os campos de texto: Nome, Descrição, Banco de Dados e "
 "Esquema"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 msgid "Second"
 msgstr "Segundo"
@@ -19248,6 +19331,9 @@ msgstr ""
 
 msgid "Show info tooltip"
 msgstr "Mostrar dica de ferramentas de informação"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "Exibir rótulo"
@@ -21672,6 +21758,22 @@ msgid ""
 msgstr ""
 "O número de linhas exibidas é limitado a %(rows)d pela consulta e pelo "
 "menu suspenso de limite."
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 msgid "The number of seconds before expiring the cache"
 msgstr "O número de segundos antes da expiração da cache"
@@ -25753,6 +25855,12 @@ msgstr "Porta de exibição"
 msgid "Views must be a list of objects"
 msgstr "Views devem ser uma lista de objetos"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 msgid "Virtual"
 msgstr "Virtual"
 
@@ -26427,6 +26535,9 @@ msgstr "Qual parentes para destaque sobre passe o mouse"
 
 msgid "Whisker/outlier options"
 msgstr "Opções de whisker/outlier"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 #, fuzzy
 msgid "Why do I need to create a database?"
@@ -27560,6 +27671,10 @@ msgstr[1] ""
 msgid "cannot be empty"
 msgstr "não pode ser vazio"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -27748,6 +27863,14 @@ msgstr "deckGL"
 
 msgid "default"
 msgstr "padrão"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 #, fuzzy
 msgid "descendant"
@@ -28140,6 +28263,10 @@ msgstr "mais de {max} {name}"
 msgid "multi-value type icon"
 msgstr "ícone de tipo multivalor"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr "deve ter um valor"
 
@@ -28303,6 +28430,9 @@ msgstr "consulta"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [no refs]

@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Superset VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2026-06-14 13:20+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sr_Latn\n"
@@ -1048,6 +1048,12 @@ msgstr "... i %s drugih"
 msgid "0 Selected"
 msgstr "0 izabrano"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "1 calendar day frequency"
 msgstr "Frekvencija: 1 kalendarski dan"
@@ -1183,6 +1189,9 @@ msgstr "1M"
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ru, sk, sl, uk]
 msgid "1T"
 msgstr "1T"
+
+msgid "2 (smoother)"
+msgstr ""
 
 # de, es, fa, fr, ja, lv, mi, nl, pt_BR, ru, sk, sl, tr, uk]
 msgid "2 years"
@@ -1542,6 +1551,9 @@ msgstr ""
 "promenite podrazumevane vrednosti. Primer: {\"user_id\":\"int\"}. "
 "Proverite Python-ovu biblioteku Pandas za podržane tipove podataka."
 
+msgid "A download reason is required"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid ""
@@ -1760,6 +1772,9 @@ msgstr ""
 # zh_TW]
 msgid "A readable URL for your dashboard"
 msgstr "Čitljiv URL za vašu kontrolnu tablu"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "A reference to the [Time] configuration, taking granularity into account"
@@ -2961,17 +2976,14 @@ msgstr "Po alfabetskom redu"
 msgid "Already at this version"
 msgstr "Već na ovoj verziji"
 
-# de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"Takođe poznat kao dijagram kutije sa brkovima, ovaj prikaz upoređuje "
-"distribucije srodne metrike u više grupa. Kutija u sredini naglašava "
-"srednju vrednost, medijanu i unutrašnja 2 kvartila. Brkovi oko svake "
-"kutije prikazuju minimum, maksimum, opseg i spoljašnja 2 kvartila."
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de, it, zh]
 #, fuzzy
@@ -4438,8 +4450,17 @@ msgstr ""
 "ova opcija samo\n"
 "                proširuje opseg ose. Ona neće smanjiti obim podataka."
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "Box Plot"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -7257,6 +7278,9 @@ msgstr "Trenutna godina"
 msgid "Currently rendered: %s"
 msgstr "Trenutno prikazano: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "Custom"
 msgstr "Prilagođeno"
@@ -7903,6 +7927,13 @@ msgstr "Baze podataka"
 # zh, zh_TW]
 msgid "Dataset"
 msgstr "Skup podataka"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 # es, fa, fr, ja, lv, mi, ru, sk, sl, uk]
 #, python-format
@@ -8793,6 +8824,9 @@ msgstr "Način dostave"
 msgid "Density"
 msgstr "Gustina"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid "Dependencies"
@@ -9173,6 +9207,9 @@ msgstr "Raspodeli po"
 msgid "Distribution"
 msgstr "Raspodela"
 
+msgid "Distribution style"
+msgstr ""
+
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "Divider"
 msgstr "Razdelnik"
@@ -9233,6 +9270,9 @@ msgstr "Preuzmi kao sliku"
 # fr, ja, lv, mi, ru, sk, uk]
 msgid "Download is on the way"
 msgstr "Preuzimanje je u toku"
+
+msgid "Download reason"
+msgstr ""
 
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ru, sk, sl, tr, uk, zh, zh_TW]
 msgid "Download to CSV"
@@ -9318,6 +9358,11 @@ msgstr "Nacrtaj razdelne linije za sporedne oznake y-ose"
 #, fuzzy
 msgid "Draw split lines for the main value axis ticks."
 msgstr "Nacrtaj razdvojne linije za podeoke glavne ose vrednosti."
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "Drill by"
@@ -10687,6 +10732,13 @@ msgstr "Izvezi kao PDF"
 # uk]
 msgid "Export cancelled"
 msgstr "Izvoz otkazan"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt, pt_BR, ru, sk, sl, tr, uk, zh,
 # zh_TW]
@@ -14089,6 +14141,9 @@ msgstr "Logaritamska y-osa"
 msgid "Login count"
 msgstr "Broj prijava"
 
+msgid "Login count is required"
+msgstr ""
+
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ru, sk, sl, uk]
 msgid "Login with"
 msgstr "Prijavi se putem"
@@ -15111,6 +15166,13 @@ msgid "Multiplier"
 msgstr "Množitelj"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 msgid ""
@@ -19838,6 +19900,9 @@ msgstr "Pretraži kolone..."
 msgid "Search editors"
 msgstr "Pretraži urednike"
 
+msgid "Search groups"
+msgstr ""
+
 # de, es, fa, fr, ja, lv, mi, nl, pt_BR, ru, sk, sl, tr, uk]
 msgid "Search in filters"
 msgstr "Pretraga u filterima"
@@ -19845,9 +19910,15 @@ msgstr "Pretraga u filterima"
 msgid "Search metrics by key or label"
 msgstr "Pretraži metrike po ključu ili oznaci"
 
+msgid "Search rules"
+msgstr ""
+
 # uk]
 msgid "Search tags"
 msgstr "Pretraga oznaka"
+
+msgid "Search users"
+msgstr ""
 
 msgid "Search viewers"
 msgstr "Pretraži gledaoce"
@@ -19862,6 +19933,18 @@ msgstr "Pretraga..."
 #, fuzzy
 msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr "Pretražuje sva tekstualna polja: ime, opis, baza podataka i šema"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 # de, es, fa, fr, ja, ko, lv, mi, nl, pl, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "Second"
@@ -21124,6 +21207,9 @@ msgstr ""
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "Show info tooltip"
 msgstr "Prikaži informativni oblačić"
+
+msgid "Show inner box"
+msgstr ""
 
 # de, es, fa, fr, ja, lv, mi, nl, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "Show label"
@@ -23715,6 +23801,22 @@ msgid ""
 msgstr ""
 "Broj prikazanih redova je ograničen na %(rows)d upitom i padajućim "
 "menijem za ograničenje."
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "The number of seconds before expiring the cache"
@@ -28035,6 +28137,12 @@ msgstr "Prikazni okvir"
 msgid "Views must be a list of objects"
 msgstr "Prikazi moraju biti lista objekata"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 # de, es, fa, fr, ja, lv, mi, nl, pt_BR, ru, sk, sl, tr, uk]
 msgid "Virtual"
 msgstr "Virtuelan"
@@ -28805,6 +28913,9 @@ msgstr "Koji srodni elementi se ističu pri prelasku mišem"
 # de, es, fa, fr, ja, lv, mi, nl, pl, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "Whisker/outlier options"
 msgstr "Opcije za usove/ekstremne vrednosti"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 msgid "Why do I need to create a database?"
 msgstr "Zašto treba da napravim bazu podataka?"
@@ -30063,6 +30174,10 @@ msgstr[2] "ne može se izbrisati jer je %s skupova podataka i dalje povezano sa 
 msgid "cannot be empty"
 msgstr "ne može biti prazno"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -30280,6 +30395,14 @@ msgstr "deckGL"
 # de, es, fa, ja, lv, mi, nl, pt_BR, ru, sk, sl, uk]
 msgid "default"
 msgstr "podrazumevano"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 # de, es, fa, fr, ja, lv, mi, nl, ru, sk, sl, uk, zh, zh_TW]
 msgid "descendant"
@@ -30708,6 +30831,10 @@ msgstr "više od {max} {name}"
 msgid "multi-value type icon"
 msgstr "ikona tipa sa više vrednosti"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 # de, es, fa, fr, ja, lv, mi, nl, pt_BR, ru, sk, sl, uk, zh, zh_TW]
 msgid "must have a value"
 msgstr "mora imati vrednost"
@@ -30882,6 +31009,9 @@ msgstr "upit"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [no refs]

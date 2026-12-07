@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2026-07-17 09:44+0100\n"
 "Last-Translator: Daniel Checheta\n"
 "Language: ru\n"
@@ -974,6 +974,12 @@ msgstr "... и еще %s других"
 msgid "0 Selected"
 msgstr "0 выбрано"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr "Дневная частота"
 
@@ -1074,6 +1080,9 @@ msgstr "1М"
 
 msgid "1T"
 msgstr "1МИН"
+
+msgid "2 (smoother)"
+msgstr ""
 
 msgid "2 years"
 msgstr "2 года"
@@ -1378,6 +1387,9 @@ msgstr ""
 "поддерживаемых типах данных, обратитесь к документации библиотеки Python "
 "Pandas."
 
+msgid "A download reason is required"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid ""
@@ -1578,6 +1590,9 @@ msgstr ""
 
 msgid "A readable URL for your dashboard"
 msgstr "Читаемый URL-адрес для дашборда"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
 msgstr "Ссылка на настройку [Время] с учетом периодичности"
@@ -2583,12 +2598,10 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"Эта диаграмма позволяет сравнить распределения значений некоторой меры "
-"внутри нескольких групп. Ящик в центре показывает среднее, медиану и два "
-"внутренних квартиля. Усы визуализируют минимум, максимум, диапазон и два "
-"внешних квартиля."
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de, it, zh]
 #, fuzzy
@@ -3810,8 +3823,17 @@ msgstr ""
 "данных. Обратите внимание, что эта функция только расширит диапазон осей."
 " Она не изменит размер диаграммы."
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "Ящик с усами"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -6173,6 +6195,9 @@ msgstr "Текущий год"
 msgid "Currently rendered: %s"
 msgstr "Сейчас отрисовано: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr "Пользовательский"
 
@@ -6690,6 +6715,13 @@ msgstr "Базы данных"
 
 msgid "Dataset"
 msgstr "Датасет"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, python-format
 msgid "Dataset %(table)s already exists"
@@ -7436,6 +7468,9 @@ msgstr "Способ отправки"
 msgid "Density"
 msgstr "Концентрация"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid "Dependencies"
@@ -7751,6 +7786,9 @@ msgstr "Распределить по"
 msgid "Distribution"
 msgstr "Распределение"
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr "Разделитель"
 
@@ -7801,6 +7839,9 @@ msgstr "Сохранить как изображение"
 
 msgid "Download is on the way"
 msgstr "Идет загрузка"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "Сохранить в CSV"
@@ -7875,6 +7916,11 @@ msgstr "Рисует разделительные линии для неболь
 #, fuzzy
 msgid "Draw split lines for the main value axis ticks."
 msgstr "Рисовать разделительные линии для делений основной оси значений."
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 msgid "Drill by"
 msgstr "Детализировать"
@@ -9007,6 +9053,13 @@ msgstr "Экспортировать как PDF"
 
 msgid "Export cancelled"
 msgstr "Экспорт отменен"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "Экспортировать дашборды?"
@@ -11900,6 +11953,9 @@ msgstr "Логарифмическая ось Y"
 msgid "Login count"
 msgstr "Количество входов"
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr "Войти при помощи"
 
@@ -12788,6 +12844,13 @@ msgid "Multiplier"
 msgstr "Мультипликатор"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 msgid ""
@@ -16776,14 +16839,23 @@ msgstr "Поиск столбцов..."
 msgid "Search editors"
 msgstr "Искать редакторов"
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr "Поиск в фильтрах"
 
 msgid "Search metrics by key or label"
 msgstr "Поиск мер по ключу или имени"
 
+msgid "Search rules"
+msgstr ""
+
 msgid "Search tags"
 msgstr "Поиск тегов"
+
+msgid "Search users"
+msgstr ""
 
 msgid "Search viewers"
 msgstr "Искать наблюдателей"
@@ -16796,6 +16868,18 @@ msgstr "Поиск..."
 #, fuzzy
 msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr "Поиск по всем текстовым полям: название, описание, база данных и схема"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 msgid "Second"
 msgstr "Секунда"
@@ -17848,6 +17932,9 @@ msgstr ""
 
 msgid "Show info tooltip"
 msgstr "Показать подсказку"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "Показывать метку"
@@ -20089,6 +20176,22 @@ msgid ""
 "The number of rows displayed is limited to %(rows)d by the query and "
 "limit dropdown."
 msgstr "Количество отображаемых строк ограничено: не более %(rows)d."
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 msgid "The number of seconds before expiring the cache"
 msgstr "Количество секунд до истечения срока действия кэша"
@@ -23941,6 +24044,12 @@ msgstr "Область просмотра"
 msgid "Views must be a list of objects"
 msgstr "Представления должны быть списком объектов"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 msgid "Virtual"
 msgstr "Виртуальный"
 
@@ -24582,6 +24691,9 @@ msgstr "Элементы, которые нужно подсвечивать п�
 
 msgid "Whisker/outlier options"
 msgstr "Настройки усов/выбросов"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 msgid "Why do I need to create a database?"
 msgstr "Зачем мне нужно создавать базу данных?"
@@ -25676,6 +25788,10 @@ msgstr[2] "нельзя удалить, так как к нему всё ещё 
 msgid "cannot be empty"
 msgstr "не может быть пустым"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -25849,6 +25965,14 @@ msgstr "карта deckGL"
 
 msgid "default"
 msgstr "по умолчанию"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 msgid "descendant"
 msgstr "потомок"
@@ -26206,6 +26330,10 @@ msgstr "более {max} {name}"
 msgid "multi-value type icon"
 msgstr "значок типа с несколькими значениями"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr "значение обязательно"
 
@@ -26352,6 +26480,9 @@ msgstr "запрос"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [no refs]

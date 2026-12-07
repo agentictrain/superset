@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2019-02-02 22:28+0900\n"
 "Last-Translator: \n"
 "Language: ko\n"
@@ -825,6 +825,12 @@ msgstr "... 외 %s개"
 msgid "0 Selected"
 msgstr "0개 선택됨"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr "1일 간격 (달력 기준)"
 
@@ -924,6 +930,9 @@ msgstr "1M"
 
 msgid "1T"
 msgstr "1T"
+
+msgid "2 (smoother)"
+msgstr ""
 
 msgid "2 years"
 msgstr "2년"
@@ -1181,6 +1190,9 @@ msgstr ""
 "기본값을 변경해야 하는 경우 열 이름과 데이터 유형을 포함하는 딕셔너리입니다. 예: {\"user_id\":\"int\"}. "
 "지원되는 데이터 유형은 Python의 Pandas 라이브러리를 확인하세요."
 
+msgid "A download reason is required"
+msgstr ""
+
 msgid ""
 "A filter value carrying a UTC offset is not mirrored: a transform is "
 "evaluated in the database's own time frame, so the mirrored predicate "
@@ -1325,6 +1337,9 @@ msgstr ""
 
 msgid "A readable URL for your dashboard"
 msgstr "대시보드의 읽기 쉬운 URL"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
 msgstr "세분성을 고려한 [시간] 구성에 대한 참조"
@@ -2200,10 +2215,10 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"상자 수염 그림이라고도 하며, 여러 그룹에 걸쳐 관련 메트릭의 분포를 비교합니다. 가운데 상자는 평균, 중앙값, 안쪽 두 사분위수를"
-" 강조합니다. 각 상자 주위의 수염은 최솟값, 최댓값, 범위, 바깥쪽 두 사분위수를 나타냅니다."
 
 msgid "Also overwrite all assets (charts, datasets and databases)"
 msgstr "모든 자산(차트, 데이터셋, 데이터베이스)도 함께 덮어쓰기"
@@ -3290,8 +3305,17 @@ msgstr ""
 "                동적으로 정합니다. 이 기능은 축 범위를 넓히기만 하며\n"
 "                데이터 범위를 좁히지는 않습니다."
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "상자 그림"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -5351,6 +5375,9 @@ msgstr "올해"
 msgid "Currently rendered: %s"
 msgstr "현재 표시 중: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr "사용자 지정"
 
@@ -5814,6 +5841,13 @@ msgstr "데이터베이스"
 
 msgid "Dataset"
 msgstr "데이터셋"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, python-format
 msgid "Dataset %(table)s already exists"
@@ -6439,6 +6473,9 @@ msgstr "전송 방법"
 msgid "Density"
 msgstr "밀도"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 msgid "Dependencies"
 msgstr "종속성"
 
@@ -6713,6 +6750,9 @@ msgstr "분포 기준"
 msgid "Distribution"
 msgstr "분포"
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr "구분선"
 
@@ -6756,6 +6796,9 @@ msgstr "이미지로 다운로드"
 
 msgid "Download is on the way"
 msgstr "다운로드가 진행 중입니다"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "CSV로 다운로드"
@@ -6822,6 +6865,11 @@ msgstr "Y축 보조 눈금에 분할선을 그립니다"
 
 msgid "Draw split lines for the main value axis ticks."
 msgstr "값 축의 주요 눈금에 분할선을 그립니다."
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 msgid "Drill by"
 msgstr "드릴 기준"
@@ -7830,6 +7878,13 @@ msgstr "PDF로 내보내기"
 
 msgid "Export cancelled"
 msgstr "내보내기 취소됨"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "대시보드를 내보낼까요?"
@@ -10350,6 +10405,9 @@ msgstr "로그 Y축"
 msgid "Login count"
 msgstr "로그인 횟수"
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr "로그인 방식"
 
@@ -11111,6 +11169,13 @@ msgid "Multiplier"
 msgstr "승수"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 msgid ""
@@ -14541,14 +14606,23 @@ msgstr "열 검색..."
 msgid "Search editors"
 msgstr "편집자 검색"
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr "필터에서 검색"
 
 msgid "Search metrics by key or label"
 msgstr "키 또는 레이블로 메트릭 검색"
 
+msgid "Search rules"
+msgstr ""
+
 msgid "Search tags"
 msgstr "태그 검색"
+
+msgid "Search users"
+msgstr ""
 
 msgid "Search viewers"
 msgstr "열람자 검색"
@@ -14558,6 +14632,18 @@ msgstr "검색..."
 
 msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr "모든 텍스트 필드(이름, 설명, 데이터베이스 및 스키마)를 검색합니다"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 msgid "Second"
 msgstr "초"
@@ -15480,6 +15566,9 @@ msgstr "데이터의 계층적 관계를 표시하며, 값은 면적으로 표�
 
 msgid "Show info tooltip"
 msgstr "정보 툴팁 표시"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "레이블 표시"
@@ -17396,6 +17485,22 @@ msgid ""
 "The number of rows displayed is limited to %(rows)d by the query and "
 "limit dropdown."
 msgstr "쿼리와 행 제한 드롭다운 설정에 따라 표시되는 행이 %(rows)d개로 제한됩니다."
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 msgid "The number of seconds before expiring the cache"
 msgstr "캐시가 만료되기까지의 시간(초)"
@@ -20573,6 +20678,12 @@ msgstr "뷰포트"
 msgid "Views must be a list of objects"
 msgstr "뷰는 객체 목록이어야 합니다"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 msgid "Virtual"
 msgstr "가상"
 
@@ -21118,6 +21229,9 @@ msgstr "마우스 오버 시 강조 표시할 관련 항목"
 
 msgid "Whisker/outlier options"
 msgstr "수염/이상값 옵션"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 msgid "Why do I need to create a database?"
 msgstr "데이터베이스를 왜 만들어야 하나요?"
@@ -22024,6 +22138,10 @@ msgstr[0] "에 데이터셋 %s개가 아직 연결되어 있어 삭제할 수 �
 msgid "cannot be empty"
 msgstr "비울 수 없습니다"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -22195,6 +22313,14 @@ msgstr "deckGL"
 
 msgid "default"
 msgstr "기본값"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 msgid "descendant"
 msgstr "하위 노드"
@@ -22523,6 +22649,10 @@ msgstr "{max} {name} 초과"
 msgid "multi-value type icon"
 msgstr "다중 값 유형 아이콘"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr "값이 있어야 합니다"
 
@@ -22660,6 +22790,9 @@ msgstr "쿼리"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 msgid "query_context must be a JSON object"

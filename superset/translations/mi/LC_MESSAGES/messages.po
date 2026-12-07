@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Superset VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2026-01-25 16:09+1300\n"
 "Last-Translator: karo.co.nz\n"
 "Language: mi\n"
@@ -992,6 +992,12 @@ msgstr "me %s atu anō"
 msgid "0 Selected"
 msgstr "0 Kua Tīpakohia"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr "1 auau rā maramataka"
 
@@ -1093,6 +1099,9 @@ msgstr "M"
 
 msgid "1T"
 msgstr "T"
+
+msgid "2 (smoother)"
+msgstr ""
 
 msgid "2 years"
 msgstr "2 tau"
@@ -1400,6 +1409,9 @@ msgstr ""
 "i ngā taunoa. Tauira: {\"user_id\":\"int\"}. Tirohia te whare pukapuka "
 "Pandas a Python mō ngā momo raraunga e tautokona ana."
 
+msgid "A download reason is required"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid ""
@@ -1606,6 +1618,9 @@ msgstr ""
 
 msgid "A readable URL for your dashboard"
 msgstr "He URL ka taea te pānui mō tō papatohu"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
 msgstr "He tohutoro ki te whirihora [Wā], me te aro ki te māeneene"
@@ -2664,13 +2679,10 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
 msgstr ""
-"E mōhiotia ana hei kauwhata pouaka me te whīhau, ka whakatairite tēnei "
-"whakakitenga i ngā tohatoha o tētahi ine hāngai puta noa i ngā rōpū maha."
-" Ko te pouaka i waenga nei e whakanui ana i te toharite, te pū, me ngā "
-"hautakiwā 2 o roto. Ko ngā whīhau i ia taha o ia pouaka ka whakakite i te"
-" iti, te rahi, te korahi, me ngā hautakiwā 2 o waho."
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de, it, zh]
 #, fuzzy
@@ -3979,8 +3991,17 @@ msgid ""
 "                the axis range. It won't narrow the data's extent."
 msgstr "Rohe mō te tukutuku-Y tuarua. Ka mahi anake ina whakahohe i ngā rohe"
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "Kauwhata Pouaka"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -6487,6 +6508,9 @@ msgstr "Tau o nāianei"
 msgid "Currently rendered: %s"
 msgstr "Kua whakaaturia o nāianei: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr "Ritenga"
 
@@ -7044,6 +7068,13 @@ msgstr "Pātengi Raraunga"
 
 msgid "Dataset"
 msgstr "Rārangi Raraunga"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, python-format
 msgid "Dataset %(table)s already exists"
@@ -7808,6 +7839,9 @@ msgstr "Tikanga tuku"
 msgid "Density"
 msgstr "Matotoru"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid "Dependencies"
@@ -8163,6 +8197,9 @@ msgstr "Tohatoha puta noa"
 msgid "Distribution"
 msgstr "Tohatoha"
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr "Wehewehe"
 
@@ -8217,6 +8254,9 @@ msgstr "Tikiake hei Whakaahua"
 
 msgid "Download is on the way"
 msgstr "Kei te haere mai te tikiake"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "Tikiake ki CSV"
@@ -8295,6 +8335,11 @@ msgstr "Tuhia rārangi wehe mō ngā tika tukutuku-y iti"
 #, fuzzy
 msgid "Draw split lines for the main value axis ticks."
 msgstr "Tāia ngā rārangi wehe mō ngā tohu o te tuaka uara matua."
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 msgid "Drill by"
 msgstr "Keri mā"
@@ -9495,6 +9540,13 @@ msgstr "Kaweake hei PDF"
 #, fuzzy
 msgid "Export cancelled"
 msgstr "I rahua te pūrongo"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "Kaweatu papatohu?"
@@ -12599,6 +12651,9 @@ msgstr "Tukutuku-y pūkete"
 msgid "Login count"
 msgstr "Tatau takiuru"
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr "Takiuru me"
 
@@ -13525,6 +13580,13 @@ msgid "Multiplier"
 msgstr "Kaiwhakarea"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-4-6) [refs: de, sr,
@@ -17720,6 +17782,9 @@ msgstr "Rapu tīwae"
 msgid "Search editors"
 msgstr "Rapua ngā kaiwhakatika"
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr "Rapu i ngā tātari"
 
@@ -17727,9 +17792,15 @@ msgstr "Rapu i ngā tātari"
 msgid "Search metrics by key or label"
 msgstr "Rapu Ine me ngā Tīwae"
 
+msgid "Search rules"
+msgstr ""
+
 #, fuzzy
 msgid "Search tags"
 msgstr "Tīpako Tohu"
+
+msgid "Search users"
+msgstr ""
 
 msgid "Search viewers"
 msgstr "Rapua ngā kaitiro"
@@ -17744,6 +17815,18 @@ msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr ""
 "Ka rapu i ngā āpure kuputuhi katoa: Ingoa, Whakaahuatanga, Pātaka "
 "Raraunga me te Hōtaka"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 msgid "Second"
 msgstr "Hēkona"
@@ -18938,6 +19021,9 @@ msgstr ""
 
 msgid "Show info tooltip"
 msgstr "Whakaatu kītukutuku mōhiohio"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "Whakaatu tapanga"
@@ -21312,6 +21398,22 @@ msgid ""
 msgstr ""
 "Ka whakawhāititia te maha o ngā rārangi kua whakaaturia ki %(rows)d e te "
 "pātai me te taka iho tepe."
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
 
 msgid "The number of seconds before expiring the cache"
 msgstr "Te maha o ngā hēkona i mua i te pauhanga o te keteroki"
@@ -25383,6 +25485,12 @@ msgstr "Tirohanga"
 msgid "Views must be a list of objects"
 msgstr "Me raarangi taonga ngā tirohanga"
 
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
+
 msgid "Virtual"
 msgstr "Mariko"
 
@@ -26049,6 +26157,9 @@ msgstr "Ko ēhea ngā whanaunga hei whakamiramira i te haewē"
 
 msgid "Whisker/outlier options"
 msgstr "Kōwhiringa whīhau/wāhitauwehe"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 #, fuzzy
 msgid "Why do I need to create a database?"
@@ -27190,6 +27301,10 @@ msgstr[1] ""
 msgid "cannot be empty"
 msgstr "kāore e taea te noho kau"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -27372,6 +27487,14 @@ msgstr "deckGL"
 
 msgid "default"
 msgstr "taunoa"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 msgid "descendant"
 msgstr "uri"
@@ -27756,6 +27879,10 @@ msgstr "nui ake i {max} {name}"
 msgid "multi-value type icon"
 msgstr "tohu momo uara-maha"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr "me whai uara"
 
@@ -27920,6 +28047,9 @@ msgstr "pātai"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [no refs]

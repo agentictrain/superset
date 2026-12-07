@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-03 06:27+0000\n"
+"POT-Creation-Date: 2026-12-07 18:58+0000\n"
 "PO-Revision-Date: 2024-05-14 13:30+0900\n"
 "Last-Translator: Yuri Umezaki <bungoume@gmail.com>\n"
 "Language: ja\n"
@@ -865,6 +865,12 @@ msgstr "... 他 %s 件"
 msgid "0 Selected"
 msgstr "未選択"
 
+msgid "0.5 (more detail)"
+msgstr ""
+
+msgid "1 (default)"
+msgstr ""
+
 msgid "1 calendar day frequency"
 msgstr "1日ごと"
 
@@ -964,6 +970,9 @@ msgstr "1ヶ月"
 
 msgid "1T"
 msgstr "1分"
+
+msgid "2 (smoother)"
+msgstr ""
 
 msgid "2 years"
 msgstr "2年"
@@ -1239,6 +1248,9 @@ msgstr ""
 "既定値を変更する必要がある場合に、列名とそのデータ型を定義したディクショナリ。例: "
 "{\"user_id\":\"int\"}。サポートされているデータ型についてはPythonのPandasライブラリを確認してください。"
 
+msgid "A download reason is required"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid ""
@@ -1397,6 +1409,9 @@ msgstr "円を等しい角度の扇形に分割した極座標チャートで、
 
 msgid "A readable URL for your dashboard"
 msgstr "ダッシュボードの識別可能なURL"
+
+msgid "A reason is required to download data."
+msgstr ""
 
 msgid "A reference to the [Time] configuration, taking granularity into account"
 msgstr "粒度を考慮した [時間] 設定への参照"
@@ -2331,8 +2346,10 @@ msgid ""
 "Also known as a box and whisker plot, this visualization compares the "
 "distributions of a related metric across multiple groups. The box in the "
 "middle emphasizes the mean, median, and inner 2 quartiles. The whiskers "
-"around each box visualize the min, max, range, and outer 2 quartiles."
-msgstr "箱ひげ図としても知られるこの視覚化は、関連するメトリクスの分布を複数のグループ間で比較します。中央のボックスは平均値、中央値、および内側2つの四分位数を強調します。ボックス周囲の「ひげ」は最小値、最大値、範囲、および外側2つの四分位数を視覚化します。"
+"around each box visualize the min, max, range, and outer 2 quartiles. "
+"Switch to the violin style to also show the full shape of each "
+"distribution."
+msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de, it, zh]
 #, fuzzy
@@ -3441,8 +3458,17 @@ msgid ""
 "                the axis range. It won't narrow the data's extent."
 msgstr "副Y軸の範囲。「独立したY軸範囲」が有効な場合にのみ機能します。空のままにすると、データの最小値/最大値に基づいて動的に定義されます。この機能は軸の範囲を広げることはできますが、データの範囲を狭めることはできません。"
 
+msgid "Box"
+msgstr ""
+
 msgid "Box Plot"
 msgstr "箱ひげ図"
+
+msgid ""
+"Box shows quartiles and whiskers. Violin also draws the shape of each "
+"distribution as a smoothed curve, which reveals clusters and multiple "
+"peaks that a box can hide."
+msgstr ""
 
 msgid "Break"
 msgstr ""
@@ -4162,6 +4188,7 @@ msgstr "チャートのプロパティを更新しました"
 msgid "Chart renamed"
 msgstr "チャートの名前を変更しました"
 
+#, python-format
 msgid "Chart renamed to '%s'"
 msgstr "チャートの名前を '%s' に変更しました"
 
@@ -5640,6 +5667,9 @@ msgstr "今年"
 msgid "Currently rendered: %s"
 msgstr "現在表示中: %s"
 
+msgid "Curve smoothness"
+msgstr ""
+
 msgid "Custom"
 msgstr "カスタム"
 
@@ -6120,6 +6150,13 @@ msgstr "データベース"
 
 msgid "Dataset"
 msgstr "データセット"
+
+#, python-format
+msgid ""
+"Dataset \"%(name)s\" already exists in Recently Archived. Restore it to "
+"use the existing dataset, or delete it permanently before creating a new "
+"dataset with the same name."
+msgstr ""
 
 #, python-format
 msgid "Dataset %(table)s already exists"
@@ -6754,6 +6791,9 @@ msgstr "配信方法"
 msgid "Density"
 msgstr "密度"
 
+msgid "Density requires numeric values"
+msgstr ""
+
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
 msgid "Dependencies"
@@ -7041,6 +7081,9 @@ msgstr "分散対象"
 msgid "Distribution"
 msgstr "分布"
 
+msgid "Distribution style"
+msgstr ""
+
 msgid "Divider"
 msgstr "区切り線"
 
@@ -7088,6 +7131,9 @@ msgstr "画像としてダウンロード"
 
 msgid "Download is on the way"
 msgstr "ダウンロードを準備しています"
+
+msgid "Download reason"
+msgstr ""
 
 msgid "Download to CSV"
 msgstr "CSV形式でダウンロード"
@@ -7155,6 +7201,11 @@ msgstr "補助Y軸目盛りの分割線を描画"
 #, fuzzy
 msgid "Draw split lines for the main value axis ticks."
 msgstr "メインの値軸の目盛りに対して分割線を描画します。"
+
+msgid ""
+"Draws a narrow box plot inside each violin to mark the median and "
+"quartiles."
+msgstr ""
 
 msgid "Drill by"
 msgstr "ドリルバイ"
@@ -8217,6 +8268,13 @@ msgstr "PDFとしてエクスポート"
 
 msgid "Export cancelled"
 msgstr "エクスポートがキャンセルされました"
+
+msgid ""
+"Export cannot re-execute scripts that modify data or schema, opaque "
+"control-flow blocks on any engine, or BigQuery statements that cannot be "
+"fully parsed. Export stored results instead; if unavailable, run a "
+"standalone read-only query to export the data."
+msgstr ""
 
 msgid "Export dashboards?"
 msgstr "ダッシュボードをエクスポートしますか？"
@@ -10932,6 +10990,9 @@ msgstr "対数Y軸"
 msgid "Login count"
 msgstr "サインイン回数"
 
+msgid "Login count is required"
+msgstr ""
+
 msgid "Login with"
 msgstr "次を使用してログイン"
 
@@ -11755,6 +11816,13 @@ msgid "Multiplier"
 msgstr "乗数"
 
 msgid "Multiplier for hexagon elevation"
+msgstr ""
+
+#, python-format
+msgid ""
+"Multiplies the automatically chosen kernel bandwidth. Higher values give "
+"a smoother curve; lower values follow the data more closely. Must be "
+"between %s and %s."
 msgstr ""
 
 msgid ""
@@ -15473,14 +15541,23 @@ msgstr "列を検索..."
 msgid "Search editors"
 msgstr "編集者を検索"
 
+msgid "Search groups"
+msgstr ""
+
 msgid "Search in filters"
 msgstr "フィルター内を検索"
 
 msgid "Search metrics by key or label"
 msgstr "メトリクスをキーまたはラベルで検索"
 
+msgid "Search rules"
+msgstr ""
+
 msgid "Search tags"
 msgstr "タグを検索"
+
+msgid "Search users"
+msgstr ""
 
 msgid "Search viewers"
 msgstr "閲覧者を検索"
@@ -15490,6 +15567,18 @@ msgstr "検索…"
 
 msgid "Searches all text fields: Name, Description, Database & Schema"
 msgstr "すべてのテキストフィールド（「名前」、「説明」、「データベース」、「スキーマ」）を検索します"
+
+msgid "Searches first name, last name, username and email"
+msgstr ""
+
+msgid "Searches name, description, group key and clause"
+msgstr ""
+
+msgid "Searches name, label and description"
+msgstr ""
+
+msgid "Searches username, first name, last name and email"
+msgstr ""
 
 msgid "Second"
 msgstr "秒"
@@ -16437,6 +16526,9 @@ msgstr "データの階層関係を面積で表される値によって示し、
 
 msgid "Show info tooltip"
 msgstr "情報ツールチップを表示"
+
+msgid "Show inner box"
+msgstr ""
 
 msgid "Show label"
 msgstr "ラベルを表示"
@@ -18438,6 +18530,22 @@ msgid ""
 "limit dropdown."
 msgstr "表示される行数は、クエリおよび制限ドロップダウンの設定により %(rows)d 件に制限されています。"
 
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints."
+msgstr ""
+
+#, python-format
+msgid ""
+"The number of rows displayed is limited to %(rows)d due to memory "
+"constraints. CSV downloads rerun eligible read-only queries up to the "
+"query limit. Scripts with writes, opaque control-flow blocks on any "
+"engine, and BigQuery statements that cannot be fully parsed export only "
+"stored rows, which may remain memory-capped. Without stored results, "
+"their downloads fail."
+msgstr ""
+
 msgid "The number of seconds before expiring the cache"
 msgstr "キャッシュが有効期限切れになるまでの秒数"
 
@@ -18650,6 +18758,7 @@ msgid ""
 "rendered size is this value multiplied by Point Radius Scale."
 msgstr "ポイントフィーチャの半径は以下の単位で指定されたものとなります。最終的にレンダリングされるサイズは、この値に「ポイント半径スケール」を乗じたものになります。"
 
+#, python-format
 msgid "The remaining %s will be moved to Recently Archived."
 msgstr "残りの %s は「アーカイブ」に移動されます。"
 
@@ -19038,6 +19147,7 @@ msgid ""
 "query. Defaults to the \"Run as\" user."
 msgstr "アラート条件のクエリを実行する際に、そのデータベース認証情報が使用されるユーザーです。既定は「実行ユーザー」です。"
 
+#, python-format
 msgid ""
 "The user whose permissions and database credentials are used to render "
 "this %s. Application default uses ALERT_REPORTS_EXECUTORS. Only admins "
@@ -19463,11 +19573,13 @@ msgstr "選択したクエリ「%s」のプレビュー中に問題が発生し�
 msgid "There was an issue previewing the selected query. %s"
 msgstr "選択したクエリのプレビュー中に問題が発生しました。 %s"
 
+#, python-format
 msgid ""
 "These %(type)s will be moved to Recently Archived and may be permanently "
 "deleted on the next cleanup run."
 msgstr "これらの%(type)sは「アーカイブ」に移動され、次回のクリーンアップ実行時に完全に削除される場合があります。"
 
+#, python-format
 msgid ""
 "These %(type)s will be moved to Recently Archived. You can recover them "
 "there within %(days)s day."
@@ -19476,6 +19588,7 @@ msgid_plural ""
 "there within %(days)s days."
 msgstr[0] "これらの%(type)sは「アーカイブ」に移動されます。%(days)s日以内であればそこから復元できます。"
 
+#, python-format
 msgid ""
 "These %(type)s will be moved to Recently Archived. You can recover them "
 "there."
@@ -19504,11 +19617,13 @@ msgid ""
 "charts unavailable until it is recovered."
 msgstr "この%(type)sは%(charts)sで使用されています。アーカイブすると、復元されるまで依存するチャートが利用できなくなります。"
 
+#, python-format
 msgid ""
 "This %(type)s will be moved to Recently Archived and may be permanently "
 "deleted on the next cleanup run."
 msgstr "この%(type)sは「アーカイブ」に移動され、次回のクリーンアップ実行時に完全に削除される場合があります。"
 
+#, python-format
 msgid ""
 "This %(type)s will be moved to Recently Archived. You can recover it "
 "there within %(days)s day."
@@ -19517,6 +19632,7 @@ msgid_plural ""
 "there within %(days)s days."
 msgstr[0] "この%(type)sは「アーカイブ」に移動されます。%(days)s日以内であればそこから復元できます。"
 
+#, python-format
 msgid ""
 "This %(type)s will be moved to Recently Archived. You can recover it "
 "there."
@@ -21408,9 +21524,8 @@ msgid ""
 "results — e.g. the median of a set of per-store averages. Query limits "
 "apply before a result aggregation runs."
 msgstr ""
-"セルと集計には各メトリクス自身の定義を使用する (SIP-216 以降の既定) "
-"か、メトリクス自身のグループ化された結果に対して再度集計します (例: "
-"店舗ごとの平均値のセットの中央値)。クエリの制限は、結果の集計が実行される前に適用されます。"
+"セルと集計には各メトリクス自身の定義を使用する (SIP-216 以降の既定) か、メトリクス自身のグループ化された結果に対して再度集計します "
+"(例: 店舗ごとの平均値のセットの中央値)。クエリの制限は、結果の集計が実行される前に適用されます。"
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [refs: de]
 #, fuzzy
@@ -21782,6 +21897,12 @@ msgstr "ビューポート"
 #, fuzzy
 msgid "Views must be a list of objects"
 msgstr "ビューはオブジェクトのリストである必要があります"
+
+msgid "Violin"
+msgstr ""
+
+msgid "Violin style"
+msgstr ""
 
 msgid "Virtual"
 msgstr "仮想"
@@ -22323,6 +22444,9 @@ msgstr "ホバー時にどの関連項目を強調表示するか"
 
 msgid "Whisker/outlier options"
 msgstr "ひげ / 外れ値のオプション"
+
+msgid "Why are you downloading this data?"
+msgstr ""
 
 msgid "Why do I need to create a database?"
 msgstr "なぜデータベースを作成する必要があるのですか？"
@@ -23297,6 +23421,10 @@ msgstr[0] "%s 個のデータセットが関連付けられているため削除
 msgid "cannot be empty"
 msgstr "空にできません"
 
+#, python-format
+msgid "cannot exceed %s"
+msgstr ""
+
 msgid "canvases"
 msgstr ""
 
@@ -23468,6 +23596,14 @@ msgstr "deckGL"
 
 msgid "default"
 msgstr "既定"
+
+#, python-format
+msgid "density_bandwidth must be a number between %(min)s and %(max)s"
+msgstr ""
+
+#, python-format
+msgid "density_points must be an integer between %(min)s and %(max)s"
+msgstr ""
 
 msgid "descendant"
 msgstr "子孫"
@@ -23815,6 +23951,10 @@ msgstr "{max} {name} を超過"
 msgid "multi-value type icon"
 msgstr "複数値タイプのアイコン"
 
+#, python-format
+msgid "must be at least %s"
+msgstr ""
+
 msgid "must have a value"
 msgstr "値を設定してください"
 
@@ -23953,6 +24093,9 @@ msgstr "クエリ"
 
 #, python-format
 msgid "query_context is invalid: %(details)s"
+msgstr ""
+
+msgid "query_context is required"
 msgstr ""
 
 # Machine-translated via backfill_po.py (claude-sonnet-5-5) [no refs]
